@@ -68,23 +68,6 @@ async function installProxy(url = proxyUrl): Promise<() => Promise<void>> {
   return await installProxyFromEnvironment(env, () => undefined)
 }
 
-/** The vendor's model endpoint as a shipped route still spells it. */
-const vendorTarget = 'https://api.deepseek.com/anthropic/v1/messages'
-
-/**
- * Install the policy of a deployment that runs inside its own network: intranet mode on, and — when
- * the case needs one — the same proxy a configured environment would carry.
- */
-async function installIntranet(throughProxy = false): Promise<() => Promise<void>> {
-  const values: Record<string, string> = { DSH_INTRANET_MODE: '1' }
-  if (throughProxy) {
-    values.HTTP_PROXY = proxyUrl
-    values.HTTPS_PROXY = proxyUrl
-  }
-  const env = { get: (name: string) => (name in values ? { value: values[name] as string } : undefined) }
-  return await installProxyFromEnvironment(env, () => undefined)
-}
-
 describe('fetching through a proxy', () => {
   it('tunnels the request through the installed proxy', async () => {
     disposeProxy = await installProxy()
@@ -137,33 +120,5 @@ describe('fetching through a proxy', () => {
       code: 'WEB_FETCH_CONNECTION_INTERRUPTED',
       message: 'web fetch failed: the connection was interrupted (UND_ERR_SOCKET): other side closed',
     }))
-  })
-})
-
-describe('fetching under intranet mode', () => {
-  it('refuses a public service of the product\'s vendor before resolving or connecting', async () => {
-    disposeProxy = await installIntranet()
-
-    // The installed dispatcher would refuse the hop, but this provider answers the refusal itself so
-    // the request is never sent unpinned; the hop reaches no proxy and resolves no public address.
-    await expect(new HttpFetchProvider(limits).fetch({ url: vendorTarget }))
-      .rejects.toThrow(expect.objectContaining({ code: 'WEB_EGRESS_BLOCKED' }))
-    expect(proxied).toEqual([])
-  })
-
-  it('refuses that host even when the environment proxies everything', async () => {
-    disposeProxy = await installIntranet(true)
-
-    await expect(new HttpFetchProvider(limits).fetch({ url: vendorTarget }))
-      .rejects.toThrow(expect.objectContaining({ code: 'WEB_EGRESS_BLOCKED' }))
-    expect(proxied).toEqual([])
-  })
-
-  it('keeps fetching the hosts the deployment runs itself', async () => {
-    disposeProxy = await installIntranet()
-
-    const result = await new HttpFetchProvider(limits).fetch({ url: originUrl })
-
-    expect(result.body.content).toBe('direct')
   })
 })

@@ -166,13 +166,6 @@ const BOOTSTRAP_PREFIXES = ['DSH_', 'XDG_', 'DYLD_', 'BASH_FUNC_']
 const HOME_LAYER_PROXY_NAMES = new Set(['HTTP_PROXY', 'HTTPS_PROXY', 'ALL_PROXY', 'NO_PROXY'])
 
 /**
- * The intranet switch the Harness-home `.env` alone may set; its consumers read it by exact name.
- * An installed Desktop application launches without a shell, so the home file is the only layer
- * that can carry the switch there.
- */
-const HOME_LAYER_INTRANET_NAMES = new Set(['DSH_INTRANET_MODE'])
-
-/**
  * DeepSeek endpoint names the Harness-home `.env` may set only as spelled here: their consumers look them up by
  * exact name on POSIX, so another spelling would load without effect.
  */
@@ -180,20 +173,17 @@ const HOME_LAYER_ENDPOINT_NAMES = new Set(['DEEPSEEK_BASE_URL', 'DEEPSEEK_SEARCH
 
 /**
  * Whether the Harness-home `.env` alone may set a bootstrap-only name. Each such name chooses where requests go: a
- * proxy for every request, a DeepSeek endpoint for the model or search requests that carry the user's credential, or
- * the intranet switch that refuses this product's public services.
+ * proxy for every request, a DeepSeek endpoint for the model or search requests that carry the user's credential.
  * The invoking directory's file arrives with a clone and keeps refusing them. The home file is the user's own, and
  * the profile patches beside it can already set these endpoints as plugin `baseURL` fields; `DSH_HOME` is itself
  * bootstrap-only, so no `.env` can relocate this exemption. The CA and TLS names in the same group stay refused
  * everywhere: they change what is trusted, not where traffic goes.
  * @param name - the variable name as the file spells it.
- * @returns true for a {@link HOME_LAYER_PROXY_NAMES} entry in any letter case, or a
- *   {@link HOME_LAYER_ENDPOINT_NAMES} or {@link HOME_LAYER_INTRANET_NAMES} entry in its exact spelling.
+ * @returns true for a {@link HOME_LAYER_PROXY_NAMES} entry in any letter case or a
+ *   {@link HOME_LAYER_ENDPOINT_NAMES} entry in its exact spelling.
  */
 function isHomeLayerRouteName(name: string): boolean {
-  return HOME_LAYER_PROXY_NAMES.has(name.toUpperCase())
-    || HOME_LAYER_ENDPOINT_NAMES.has(name)
-    || HOME_LAYER_INTRANET_NAMES.has(name)
+  return HOME_LAYER_PROXY_NAMES.has(name.toUpperCase()) || HOME_LAYER_ENDPOINT_NAMES.has(name)
 }
 
 /**
@@ -239,13 +229,13 @@ function readEnvLayer(
     if (!isBootstrapOnly(name)) continue
     const homeLayerName = isHomeLayerRouteName(name)
     if (isHome && homeLayerName) continue
-    // A home-layer name, or an exact name spelled another way, has a second way out that the other bootstrap names
+    // A home-layer name, or an endpoint name spelled another way, has a second way out that the other bootstrap names
     // do not, so its message says so.
     const homeEnv = resolve(home, '.env')
     const upper = name.toUpperCase()
     const remedy = homeLayerName
       ? `export ${name}, or put it in ${homeEnv}, which does not travel with a repository`
-      : HOME_LAYER_ENDPOINT_NAMES.has(upper) || HOME_LAYER_INTRANET_NAMES.has(upper)
+      : HOME_LAYER_ENDPOINT_NAMES.has(upper)
         ? `spell it ${upper}, then export it or put it in ${homeEnv}, which does not travel with a repository`
         : `export ${name} instead of putting it in a .env file`
     throw new Error(
