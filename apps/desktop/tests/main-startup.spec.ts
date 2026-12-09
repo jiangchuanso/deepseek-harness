@@ -706,6 +706,12 @@ describe('desktop main startup', () => {
     expect(readFileSync(path, 'utf8')).toBe(saved)
   })
 
+  it('does not initialise mandatory policy on linux, which has no update feed', async () => {
+    vi.stubGlobal('process', { ...process, platform: 'linux' })
+    harness.embeddedPolicy = { origin: 'https://policy.example.com', allowedPageOrigins: ['https://downloads.example.com'] }
+    await expect(readyForUpdate()).resolves.toBeDefined()
+  })
+
   it('recovers invalid settings from the mandatory block without bypassing that block', async () => {
     configureTestAuthPopup(false)
     const path = join(harness.app.getPath('userData'), 'desktop', 'settings.json')
