@@ -10,6 +10,10 @@
       "pythonSha256": "7c45c9622400d578709a9b2cddbe8124cc21d382409d9f13406d706d28e31b14",
       "wheels": [
         {
+          "url": "https://files.pythonhosted.org/packages/4d/c9/2d239e78099846a024ebd195b761e7281a73639a89391adcd6c79bea025d/pikepdf-10.13.0-cp312-cp312-win_amd64.whl",
+          "sha256": "5746ea78be14a3680e9741628c1b61050117d9f5c9fcc886f08ad36f636fd937"
+        },
+        {
           "url": "https://files.pythonhosted.org/packages/2d/57/8aeaf160312f7f489dea47ab61e430b5cb051f59a98ae68b7133ce8fa06a/numpy-2.3.5-cp312-cp312-win_amd64.whl",
           "sha256": "86945f2ee6d10cdfd67bcb4069c1662dd711f7e2a4343db5cecec06b87cf31aa"
         },
@@ -57,6 +61,10 @@
       "pythonTarget": "aarch64-apple-darwin",
       "pythonSha256": "81a359f1cfadd4da11766534c5913791cea55f26e1bb902cacd2a531bb1e4b2b",
       "wheels": [
+        {
+          "url": "https://files.pythonhosted.org/packages/36/99/864c59e3e707ed3ddef2453aae4df89e5e1676fdb58807af14505a9fe1a3/pikepdf-10.13.0-cp312-cp312-macosx_14_0_arm64.whl",
+          "sha256": "6f33cffa6937f5806c77c62fd70d980d2109e9a61a1f1dbf98198d56c0c0aaee"
+        },
         {
           "url": "https://files.pythonhosted.org/packages/c5/65/df0db6c097892c9380851ab9e44b52d4f7ba576b833996e0080181c0c439/numpy-2.3.5-cp312-cp312-macosx_11_0_arm64.whl",
           "sha256": "ee3888d9ff7c14604052b2ca5535a30216aa0a58e948cdd3eeb8d3415f638769"
@@ -106,6 +114,10 @@
       "pythonSha256": "65b195c9cedc1fef6767f044f9822069adbd1bd9204d424ece4628776fdc04bb",
       "wheels": [
         {
+          "url": "https://files.pythonhosted.org/packages/80/7b/97c3eefab863d3131bf840ac2769597a193f3a50da4722da9861d2ca2fcc/pikepdf-10.13.0-cp312-cp312-macosx_15_0_x86_64.whl",
+          "sha256": "56cd9b2d86fb4d5204087f1bf073c47e165fd34c546409561d05d7bf4e0e2590"
+        },
+        {
           "url": "https://files.pythonhosted.org/packages/44/37/e669fe6cbb2b96c62f6bbedc6a81c0f3b7362f6a59230b23caa673a85721/numpy-2.3.5-cp312-cp312-macosx_10_13_x86_64.whl",
           "sha256": "74ae7b798248fe62021dbf3c914245ad45d1a6b0cb4a29ecb4b31d0bfbc4cc3e"
         },
@@ -154,6 +166,10 @@
       "pythonSha256": "72748da13197c1fb161e3afeef20a6a385ff24f2165e6e2758e47008e7faba4c",
       "wheels": [
         {
+          "url": "https://files.pythonhosted.org/packages/fb/c0/1551619d564522a1ffda9be11c01588e9f91e709cbfc5cffc4b718443b78/pikepdf-10.13.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+          "sha256": "194c124ac0ceeade5b0d74e746d69fb8667b5010cfd18342c2664a149772df68"
+        },
+        {
           "url": "https://files.pythonhosted.org/packages/b6/23/2a1b231b8ff672b4c450dac27164a8b2ca7d9b7144f9c02d2396518352eb/numpy-2.3.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
           "sha256": "0d8163f43acde9a73c2a33605353a4f1bc4798745a8b1d73183b28e5b435ae28"
         },
@@ -201,6 +217,10 @@
       "pythonTarget": "aarch64-unknown-linux-gnu",
       "pythonSha256": "577b4bec0793ad1ff0cbff9adbd0df078eddde38a4c41bf5d83ad381a85ee39d",
       "wheels": [
+        {
+          "url": "https://files.pythonhosted.org/packages/55/46/25d02099565fbb0d3cf288e27af4ea62736c6583ffe6d43986b36afcde58/pikepdf-10.13.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+          "sha256": "76f55de9e1bc0023e9f9413a42c115562dba756fa6c2c45bfc401e84b617b933"
+        },
         {
           "url": "https://files.pythonhosted.org/packages/74/78/fcd41e5a0ce4f3f7b003da85825acddae6d7ecb60cf25194741b036ca7d6/numpy-2.3.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
           "sha256": "8b973c57ff8e184109db042c842423ff4f60446239bd585a5131cc47f06f789d"
@@ -384,6 +404,7 @@
     "urllib3": "2.8.0",
     "certifi": "2026.11.20",
     "img2pdf": "0.6.3",
+    "pikepdf": "10.13.0",
     "pymupdf": "1.26.7",
     "beautifulsoup4": "4.15.0",
     "soupsieve": "4.1.4",
