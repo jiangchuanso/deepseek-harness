@@ -269,7 +269,9 @@ export function createElectronBuilderConfig(
       category: 'Development',
       // The supported Linux target is the Debian-family arm64 package (Kylin V10 SP1 and compatible).
       target: ['deb'],
-      icon: fileURLToPath(new URL('../resources/icon.png', import.meta.url)),
+      // Kylin's panel and Start menu need a complete hicolor set. Electron-builder's automatic
+      // conversion stops at 512px, so ship every size explicitly, including 1024px.
+      icon: fileURLToPath(new URL('../resources/icons', import.meta.url)),
       executableName: 'deepseek-harness',
       maintainer: env.DSH_DESKTOP_LINUX_MAINTAINER?.trim() || 'DeepSeek Harness <noreply@example.com>',
       // Kylin's UKUI panel pairs a running window with its launcher entry through StartupWMClass, which

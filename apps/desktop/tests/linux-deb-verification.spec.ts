@@ -7,7 +7,7 @@ import {
   parseDebControl,
   parseDesktopEntry,
 } from '../scripts/linux-deb-inspection.mjs'
-import { LINUX_DEB_BASELINE_GLIBC, LINUX_DEB_DEPENDS } from '../scripts/linux-deb-baseline.mjs'
+import { LINUX_DEB_BASELINE_GLIBC, LINUX_DEB_DEPENDS, LINUX_DEB_REQUIRED_ICON_SIZES } from '../scripts/linux-deb-baseline.mjs'
 
 describe('Debian control parsing', () => {
   it('reads fields and folds a continuation line into its field', () => {
@@ -88,6 +88,10 @@ describe('glibc version ordering', () => {
 })
 
 describe('hicolor icon sizes', () => {
+  it('requires the complete Kylin icon set through 1024px', () => {
+    expect(LINUX_DEB_REQUIRED_ICON_SIZES).toEqual([16, 32, 48, 64, 128, 256, 512, 1024])
+  })
+
   it('reads the pixel size from a hicolor directory', () => {
     const icon = '/usr/share/icons/hicolor/512x512/apps/deepseek-harness.png'
     expect(iconSizeFromHicolorPath(icon)).toBe(512)

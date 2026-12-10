@@ -16,7 +16,7 @@ import { tmpdir } from 'node:os'
 import { basename, dirname, join, relative, sep } from 'node:path'
 import { parseArgs } from 'node:util'
 import { resolveDesktopBuildTarget, resolveDesktopTargetBuildPaths } from './desktop-build-paths.mjs'
-import { LINUX_DEB_BASELINE_GLIBC, LINUX_DEB_DEPENDS, LINUX_DEB_MINIMUM_ICON_SIZE } from './linux-deb-baseline.mjs'
+import { LINUX_DEB_BASELINE_GLIBC, LINUX_DEB_DEPENDS, LINUX_DEB_MINIMUM_ICON_SIZE, LINUX_DEB_REQUIRED_ICON_SIZES } from './linux-deb-baseline.mjs'
 import { compareVersions, execProgramPath, iconSizeFromHicolorPath, maxVersion, parseDebControl, parseDesktopEntry } from './linux-deb-inspection.mjs'
 
 const ELF_MAGIC = Buffer.from([0x7f, 0x45, 0x4c, 0x46])
@@ -246,6 +246,10 @@ async function main() {
         fail(`no hicolor icon named ${iconName} ships, so the launcher entry has no icon`)
       } else if (!scalable && sizes.every(size => size < LINUX_DEB_MINIMUM_ICON_SIZE)) {
         fail(`largest hicolor icon is ${largest}px, below the ${LINUX_DEB_MINIMUM_ICON_SIZE}px a launcher renders`)
+      }
+      const missingSizes = LINUX_DEB_REQUIRED_ICON_SIZES.filter(size => !sizes.includes(size))
+      if (missingSizes.length > 0) {
+        fail(`hicolor icon ${iconName} is missing required size(s) ${missingSizes.join(', ')}px; Kylin's panel and Start menu need the full set through 1024px`)
       }
       // An icon value containing a path bypasses the icon theme, which then ignores hicolor sizes.
       if (iconName.includes('/')) warn(`Icon ${iconName} is a path, not a theme icon name`)

@@ -26,3 +26,6 @@ export const LINUX_DEB_DEPENDS = [
 
 /** Smallest hicolor icon size a launcher still renders as an application icon. */
 export const LINUX_DEB_MINIMUM_ICON_SIZE = 48
+
+/** Complete hicolor set the Kylin panel and Start menu draw at every scale. */
+export const LINUX_DEB_REQUIRED_ICON_SIZES = [16, 32, 48, 64, 128, 256, 512, 1024]

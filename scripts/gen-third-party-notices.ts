@@ -61,6 +61,8 @@ const FIRST_PARTY = new Set([
 /** Official SDK identity covered by the project's narrow owner authorization. */
 export const CLAUDE_AGENT_SDK_PACKAGE = '@anthropic-ai/claude-agent-sdk'
 const CLAUDE_PLATFORM_PACKAGE_PREFIX = `${CLAUDE_AGENT_SDK_PACKAGE}-`
+/** Non-permissive Python distributions authorized by the fork owner for its offline skill runtime. */
+const OWNER_AUTHORIZED_PYTHON_DISTRIBUTIONS = new Set(['pymupdf', 'img2pdf', 'certifi'])
 const CLAUDE_PLATFORM_DECLARED_LICENSE = 'SEE LICENSE IN LICENSE.md'
 const LIBREOFFICE_KIT_PACKAGE = '@deepseek-ai/libreoffice-kit'
 const LIBREOFFICE_PACKAGES = new Set([
@@ -77,11 +79,11 @@ const LIBREOFFICE_PACKAGES = new Set([
 /**
  * Whether a non-permissive runtime declaration has an identity-scoped owner
  * authorization. This does not reclassify its terms as permissive.
- * @param name - exact npm package identity.
- * @returns true only for the official Claude Agent SDK package.
+ * @param name - exact npm package or Python distribution identity.
+ * @returns true for the official Claude Agent SDK package and the fork-owner-authorized Python distributions.
  */
 export function isOwnerAuthorizedRuntime(name: string): boolean {
-  return name === CLAUDE_AGENT_SDK_PACKAGE
+  return name === CLAUDE_AGENT_SDK_PACKAGE || OWNER_AUTHORIZED_PYTHON_DISTRIBUTIONS.has(name)
 }
 
 /**
@@ -109,20 +111,36 @@ const OVERRIDES: Record<string, { license?: string; repo?: string }> = {
 const PYTHON_METADATA: Record<string, { license: string; repo: string; role?: string }> = {
   pydantic: { license: 'MIT', repo: 'https://github.com/pydantic/pydantic', role: 'runtime dependency of `deepseek-harness-sdk`' },
   hatchling: { license: 'MIT', repo: 'https://github.com/pypa/hatch', role: 'build backend' },
+  certifi: { license: 'MPL-2.0', repo: 'https://github.com/certifi/python-certifi' },
+  'charset-normalizer': { license: 'MIT', repo: 'https://github.com/jawah/charset_normalizer' },
+  contourpy: { license: 'BSD-3-Clause', repo: 'https://github.com/contourpy/contourpy' },
+  cycler: { license: 'BSD-3-Clause', repo: 'https://github.com/matplotlib/cycler' },
   'et-xmlfile': { license: 'MIT', repo: 'https://foss.heptapod.net/openpyxl/et_xmlfile' },
+  fonttools: { license: 'MIT', repo: 'https://github.com/fonttools/fonttools' },
+  idna: { license: 'BSD-3-Clause', repo: 'https://github.com/kjd/idna' },
+  img2pdf: { license: 'LGPL-3.0-or-later', repo: 'https://gitlab.com/mattgwwalker/img2pdf' },
+  kiwisolver: { license: 'BSD-3-Clause', repo: 'https://github.com/nucleic/kiwi' },
   lxml: { license: 'BSD-3-Clause', repo: 'https://github.com/lxml/lxml' },
+  matplotlib: { license: 'PSF-2.0', repo: 'https://github.com/matplotlib/matplotlib' },
   numpy: { license: 'BSD-3-Clause', repo: 'https://github.com/numpy/numpy' },
   openpyxl: { license: 'MIT', repo: 'https://foss.heptapod.net/openpyxl/openpyxl' },
+  packaging: { license: 'Apache-2.0 OR BSD-2-Clause', repo: 'https://github.com/pypa/packaging' },
   pandas: { license: 'BSD-3-Clause', repo: 'https://github.com/pandas-dev/pandas' },
   pillow: { license: 'MIT-CMU', repo: 'https://github.com/python-pillow/Pillow' },
+  pymupdf: { license: 'AGPL-3.0-or-later', repo: 'https://github.com/pymupdf/PyMuPDF' },
+  pyparsing: { license: 'MIT', repo: 'https://github.com/pyparsing/pyparsing' },
   pypdf: { license: 'BSD-3-Clause', repo: 'https://github.com/py-pdf/pypdf' },
+  pypdfium2: { license: 'BSD-3-Clause OR Apache-2.0', repo: 'https://github.com/pypdfium2-team/pypdfium2' },
   'python-dateutil': { license: 'Apache-2.0 OR BSD-3-Clause', repo: 'https://github.com/dateutil/dateutil' },
   'python-docx': { license: 'MIT', repo: 'https://github.com/python-openxml/python-docx' },
   'python-pptx': { license: 'MIT', repo: 'https://github.com/scanny/python-pptx' },
   pytest: { license: 'MIT', repo: 'https://github.com/pytest-dev/pytest', role: 'test-only' },
+  reportlab: { license: 'BSD-3-Clause', repo: 'https://github.com/reportlab/reportlab' },
+  requests: { license: 'Apache-2.0', repo: 'https://github.com/psf/requests' },
   six: { license: 'MIT', repo: 'https://github.com/benjaminp/six' },
   'typing-extensions': { license: 'PSF-2.0', repo: 'https://github.com/python/typing_extensions' },
   tzdata: { license: 'Apache-2.0', repo: 'https://github.com/python/tzdata' },
+  urllib3: { license: 'MIT', repo: 'https://github.com/urllib3/urllib3' },
   xlsxwriter: { license: 'BSD-2-Clause', repo: 'https://github.com/jmcnamara/XlsxWriter' },
 }
 
@@ -887,6 +905,8 @@ ${python.map(dep => `| [\`${dep.name}\`](${dep.repo}) | ${dep.license} | ${dep.r
 ## Bundled Python distributions
 
 The [shared runtime lock](scripts/primary-runtime/lock.json) records each distribution version and the wheel download hashes. The table includes every entry in \`pythonPackages\`, including transitive dependencies. Wheel extraction preserves distribution metadata and the license and notice files supplied by each archive. Project licenses below do not enumerate the separate licenses of native libraries bundled inside wheels.
+
+\`pymupdf\` (AGPL-3.0-or-later), \`img2pdf\` (LGPL-3.0-or-later), and \`certifi\` (MPL-2.0) remain outside the permissive-license allowlist; the fork owner authorizes these exact Python distributions for its non-commercial offline skill runtime, and the notices check records that decision by identity.
 
 | Distribution | Locked version | Project license |
 | --- | --- | --- |
