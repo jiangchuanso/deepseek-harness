@@ -335,13 +335,16 @@ Direct dependencies of the `pyproject.toml` manifests, plus `uv` as the developm
 
 The [shared runtime lock](scripts/primary-runtime/lock.json) records each distribution version and the wheel download hashes. The table includes every entry in `pythonPackages`, including transitive dependencies. Wheel extraction preserves distribution metadata and the license and notice files supplied by each archive. Project licenses below do not enumerate the separate licenses of native libraries bundled inside wheels.
 
-`pymupdf` (AGPL-3.0-or-later), `img2pdf` (LGPL-3.0-or-later), and `certifi` (MPL-2.0) remain outside the permissive-license allowlist; the fork owner authorizes these exact Python distributions for its non-commercial offline skill runtime, and the notices check records that decision by identity.
+`pymupdf` (AGPL-3.0-or-later), `img2pdf` (LGPL-3.0-or-later), `chardet` (LGPL-2.1-or-later), and `certifi` (MPL-2.0) remain outside the permissive-license allowlist; the fork owner authorizes these exact Python distributions for its non-commercial offline skill runtime, and the notices check records that decision by identity.
 
 | Distribution | Locked version | Project license |
 | --- | --- | --- |
+| [`beautifulsoup4`](https://www.crummy.com/software/BeautifulSoup/) | 4.15.0 | MIT |
 | [`certifi`](https://github.com/certifi/python-certifi) | 2026.11.20 | MPL-2.0 |
+| [`chardet`](https://github.com/chardet/chardet) | 5.2.0 | LGPL-2.1-or-later |
 | [`charset-normalizer`](https://github.com/jawah/charset_normalizer) | 3.5.3 | MIT |
 | [`contourpy`](https://github.com/contourpy/contourpy) | 1.4.0 | BSD-3-Clause |
+| [`cssselect`](https://github.com/scrapy/cssselect) | 1.3.0 | BSD-3-Clause |
 | [`cycler`](https://github.com/matplotlib/cycler) | 0.12.1 | BSD-3-Clause |
 | [`et-xmlfile`](https://foss.heptapod.net/openpyxl/et_xmlfile) | 2.0.0 | MIT |
 | [`fonttools`](https://github.com/fonttools/fonttools) | 4.69.1 | MIT |
@@ -349,6 +352,7 @@ The [shared runtime lock](scripts/primary-runtime/lock.json) records each distri
 | [`img2pdf`](https://gitlab.com/mattgwwalker/img2pdf) | 0.6.3 | LGPL-3.0-or-later |
 | [`kiwisolver`](https://github.com/nucleic/kiwi) | 1.5.1 | BSD-3-Clause |
 | [`lxml`](https://github.com/lxml/lxml) | 6.1.3 | BSD-3-Clause |
+| [`lxml-html-clean`](https://github.com/lxml/lxml-html-clean) | 0.4.2 | BSD-3-Clause |
 | [`matplotlib`](https://github.com/matplotlib/matplotlib) | 3.11.2 | PSF-2.0 |
 | [`numpy`](https://github.com/numpy/numpy) | 2.3.5 | BSD-3-Clause |
 | [`openpyxl`](https://foss.heptapod.net/openpyxl/openpyxl) | 3.1.5 | MIT |
@@ -362,9 +366,11 @@ The [shared runtime lock](scripts/primary-runtime/lock.json) records each distri
 | [`python-dateutil`](https://github.com/dateutil/dateutil) | 2.9.0.post0 | Apache-2.0 OR BSD-3-Clause |
 | [`python-docx`](https://github.com/python-openxml/python-docx) | 1.2.0 | MIT |
 | [`python-pptx`](https://github.com/scanny/python-pptx) | 1.0.2 | MIT |
+| [`readability-lxml`](https://github.com/buriy/python-readability) | 0.9 | Apache-2.0 |
 | [`reportlab`](https://github.com/reportlab/reportlab) | 4.5.1 | BSD-3-Clause |
 | [`requests`](https://github.com/psf/requests) | 2.34.2 | Apache-2.0 |
 | [`six`](https://github.com/benjaminp/six) | 1.17.0 | MIT |
+| [`soupsieve`](https://github.com/facelessuser/soupsieve) | 4.1.4 | MIT |
 | [`typing-extensions`](https://github.com/python/typing_extensions) | 4.16.0 | PSF-2.0 |
 | [`tzdata`](https://github.com/python/tzdata) | 2025.2 | Apache-2.0 |
 | [`urllib3`](https://github.com/urllib3/urllib3) | 2.8.0 | MIT |
