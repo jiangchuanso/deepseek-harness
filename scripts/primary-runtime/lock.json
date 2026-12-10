@@ -44,6 +44,10 @@
         {
           "url": "https://files.pythonhosted.org/packages/dd/c3/d0047678146c294469c33bae167c8ace337deafb736b0bf97b9bc481aa65/pymupdf-1.26.7-cp310-abi3-win_amd64.whl",
           "sha256": "425b1befe40d41b72eb0fe211711c7ae334db5eb60307e9dd09066ed060cceba"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/b4/0a/076843657e46c8f4039ea397ea7b8907a04af41f3d0668bb437f9056c119/firecrawl_anydoc-0.2.5-cp310-abi3-win_amd64.whl",
+          "sha256": "1b4db5b51ffc7e9d115841c421107ba51039379b12e69c1b66572cb6213aced1"
         }
       ]
     },
@@ -88,6 +92,10 @@
         {
           "url": "https://files.pythonhosted.org/packages/72/74/448b6172927c829c6a3fba80078d7b0a016ebbe2c9ee528821f5ea21677a/pymupdf-1.26.7-cp310-abi3-macosx_11_0_arm64.whl",
           "sha256": "31aa9c8377ea1eea02934b92f4dcf79fb2abba0bf41f8a46d64c3e31546a3c02"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/90/5d/9abb122a360f1cda580605ffdeb9ccf13cd321a1a418ead3e20c82fdc726/firecrawl_anydoc-0.2.5-cp310-abi3-macosx_11_0_arm64.whl",
+          "sha256": "ae64ddc76da8a715949fd0bac229a5b72b5ffcf4ff171f1ee2e79b6dfeb98b55"
         }
       ]
     },
@@ -132,6 +140,10 @@
         {
           "url": "https://files.pythonhosted.org/packages/94/35/cd74cea1787b2247702ef8522186bdef32e9cb30a099e6bb864627ef6045/pymupdf-1.26.7-cp310-abi3-macosx_10_9_x86_64.whl",
           "sha256": "07085718dfdae5ab83b05eb5eb397f863bcc538fe05135318a01ea353e7a1353"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/29/d7/ecb1c5f9188341f8bbc92a29e5b7f12da3ac150e7300aacb0b93fc5b41bb/firecrawl_anydoc-0.2.5-cp310-abi3-macosx_10_12_x86_64.whl",
+          "sha256": "736d0191e3a9aee4994876781e10993976364ea45776a4c66188423e34ac3e59"
         }
       ]
     },
@@ -176,6 +188,10 @@
         {
           "url": "https://files.pythonhosted.org/packages/2a/6b/3de1714d734ff949be1e90a22375d0598d3540b22ae73eb85c2d7d1f36a9/pymupdf-1.26.7-cp310-abi3-manylinux_2_28_x86_64.whl",
           "sha256": "69dfc78f206a96e5b3ac22741263ebab945fdf51f0dbe7c5757c3511b23d9d72"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/dd/32/9f375976759b61f4d7a3682e3fa65f2da87c94e605c86e1aae3648a01cd6/firecrawl_anydoc-0.2.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "30e1c466f81851e0807c6e87b1e0e17d5e53ec8f4c4c6f166ef2e619f601bfe7"
         }
       ]
     },
@@ -220,6 +236,10 @@
         {
           "url": "https://files.pythonhosted.org/packages/65/e7/47af26f3ac76be7ac3dd4d6cc7ee105948a8355d774e5ca39857bf91c11c/pymupdf-1.26.7-cp310-abi3-manylinux_2_28_aarch64.whl",
           "sha256": "e419b609996434a14a80fa060adec72c434a1cca6a511ec54db9841bc5d51b3c"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/40/60/6e57a1d5109acfacca0144de7fe33fdf01c32f0e9fb5df3d299ad34711e5/firecrawl_anydoc-0.2.5-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "sha256": "2c08f107d45887f6c0fb011261219c6084f874cd8abbb51b4994e5e0f275a4f2"
         }
       ]
     }
@@ -370,6 +390,7 @@
     "cssselect": "1.3.0",
     "readability-lxml": "0.9",
     "chardet": "5.2.0",
-    "lxml-html-clean": "0.4.2"
+    "lxml-html-clean": "0.4.2",
+    "firecrawl-anydoc": "0.2.5"
   }
 }

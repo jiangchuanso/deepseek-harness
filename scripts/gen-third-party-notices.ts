@@ -120,6 +120,7 @@ const PYTHON_METADATA: Record<string, { license: string; repo: string; role?: st
   cycler: { license: 'BSD-3-Clause', repo: 'https://github.com/matplotlib/cycler' },
   'et-xmlfile': { license: 'MIT', repo: 'https://foss.heptapod.net/openpyxl/et_xmlfile' },
   fonttools: { license: 'MIT', repo: 'https://github.com/fonttools/fonttools' },
+  'firecrawl-anydoc': { license: 'MIT', repo: 'https://github.com/firecrawl/anydoc' },
   idna: { license: 'BSD-3-Clause', repo: 'https://github.com/kjd/idna' },
   img2pdf: { license: 'LGPL-3.0-or-later', repo: 'https://gitlab.com/mattgwwalker/img2pdf' },
   kiwisolver: { license: 'BSD-3-Clause', repo: 'https://github.com/nucleic/kiwi' },
