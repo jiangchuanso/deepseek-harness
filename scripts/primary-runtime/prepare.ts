@@ -126,13 +126,13 @@ export function primaryRuntimePayloadDigest(
   // Identity preserves key order within the selected target, wheel records and distribution map, plus wheel-entry order.
   // Bump format when extraction or assembly changes payload bytes without changing locked inputs.
   return createHash('sha256').update(JSON.stringify({
-    format: 8, target, pythonVersion, pythonRelease, nodeVersion: pnpmVersion === undefined ? undefined : nodeVersion,
+    format: 9, target, pythonVersion, pythonRelease, nodeVersion: pnpmVersion === undefined ? undefined : nodeVersion,
     artifact: runtimeLock.targets[target], wheels, pythonPackages, pnpm: pnpmVersion,
   })).digest('hex')
 }
 
 /**
- * Unpack a locked library wheel, retaining auxiliary scripts in its distribution data directory.
+ * Unpack a locked library wheel, retaining auxiliary scripts and data under its distribution data directory.
  * @param archive - Hash-verified wheel archive.
  * @param destination - Absolute site-packages directory.
  * @returns Resolves after extraction without command wrappers; rejects other wheel installation schemes.
@@ -142,7 +142,7 @@ export async function unpackPrimaryRuntimeWheel(archive: string, destination: st
     dir: destination,
     onEntry: (entry) => {
       const [directory, scheme] = entry.fileName.split('/')
-      if (directory?.endsWith('.data') && scheme !== '' && scheme !== 'scripts') {
+      if (directory?.endsWith('.data') && scheme !== '' && scheme !== 'scripts' && scheme !== 'data') {
         throw new Error(`primary runtime: wheel requires unsupported installation paths: ${entry.fileName}`)
       }
     },
