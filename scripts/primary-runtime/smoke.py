@@ -14,6 +14,8 @@ import numpy
 # NumPy testing helpers require this native extension even without upstream test directories.
 import numpy._core._multiarray_tests
 import pandas
+import img2pdf
+import pikepdf
 from docx import Document
 from docx.shared import Inches as DocxInches
 from openpyxl import Workbook, load_workbook

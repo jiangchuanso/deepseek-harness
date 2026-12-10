@@ -124,6 +124,7 @@ const PYTHON_METADATA: Record<string, { license: string; repo: string; role?: st
   idna: { license: 'BSD-3-Clause', repo: 'https://github.com/kjd/idna' },
   img2pdf: { license: 'LGPL-3.0-or-later', repo: 'https://gitlab.com/mattgwwalker/img2pdf' },
   kiwisolver: { license: 'BSD-3-Clause', repo: 'https://github.com/nucleic/kiwi' },
+  pikepdf: { license: 'MPL-2.0', repo: 'https://github.com/pikepdf/pikepdf' },
   lxml: { license: 'BSD-3-Clause', repo: 'https://github.com/lxml/lxml' },
   'lxml-html-clean': { license: 'BSD-3-Clause', repo: 'https://github.com/lxml/lxml-html-clean' },
   matplotlib: { license: 'PSF-2.0', repo: 'https://github.com/matplotlib/matplotlib' },
