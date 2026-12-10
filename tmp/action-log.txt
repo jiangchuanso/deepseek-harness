@@ -1,0 +1,5 @@
+2026-12-10T18:41:34.1252929Z lib/index.js
+2026-12-10T18:41:34.1253006Z lib/types/config.d.ts
+2026-12-10T18:41:34.1253085Z lib/types/config.d.ts.map
+2026-12-10T18:41:34.1253164Z lib/types/config.js.map
+2026-12-10T18:41:34.1253360Z lib/types/download-error.d.ts
