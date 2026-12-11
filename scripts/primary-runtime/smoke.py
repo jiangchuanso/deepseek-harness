@@ -4,7 +4,9 @@ import csv
 import importlib.metadata
 import io
 import json
+import os
 from pathlib import Path
+import platform
 import re
 import subprocess
 import sys
@@ -46,6 +48,51 @@ def check_interpreters():
         python = environment / ("Scripts/python.exe" if sys.platform == "win32" else "bin/python")
         subprocess.run([str(python), "-I", "-B", "-c", "import sys; assert sys.prefix != sys.base_prefix"], check=True, timeout=30)
         subprocess.run([str(python), "-I", "-B", "-m", "pip", "check"], check=True, timeout=30)
+
+
+def check_local_ocr():
+    """Run one scanned page through the preloaded OCR path without network fallback."""
+    runtime = Path(sys.prefix) / "dsh-ocr-runtime"
+    if sys.platform == "darwin" and platform.machine() == "x86_64":
+        assert not runtime.exists(), "Intel macOS must not claim local OCR support"
+        return
+
+    native = runtime / "native"
+    models = runtime / "models" / "pp-ocrv6-small"
+    if sys.platform == "win32":
+        pdfium = native / "pdfium.dll"
+        onnxruntime = native / "onnxruntime.dll"
+    elif sys.platform == "darwin":
+        pdfium = native / "libpdfium.dylib"
+        onnxruntime = native / "libonnxruntime.1.27.0.dylib"
+    else:
+        pdfium = native / "libpdfium.so"
+        onnxruntime = native / "libonnxruntime.so.1.27.0"
+    assert pdfium.is_file(), pdfium
+    assert onnxruntime.is_file(), onnxruntime
+    if sys.platform == "linux":
+        assert (native / "libonnxruntime_providers_shared.so").is_file()
+    assert all((models / name).is_file() for name in (
+        "pp-ocrv6_small_det.onnx", "pp-ocrv6_small_rec.onnx", "ppocrv6_dict.txt",
+    )), models
+    os.environ["PDFIUM_LIB_PATH"] = str(pdfium)
+    os.environ["ORT_DYLIB_PATH"] = str(onnxruntime)
+
+    import pdf_inspector
+    from PIL import ImageDraw, ImageFont
+
+    with tempfile.TemporaryDirectory(prefix="dsh-offline-ocr-") as directory:
+        root = Path(directory)
+        image_path = root / "scan.png"
+        image = Image.new("RGB", (1200, 360), "white")
+        ImageDraw.Draw(image).text((40, 100), "LOCAL OCR OFFLINE", fill="black", font=ImageFont.load_default(size=64))
+        image.save(image_path, dpi=(300, 300))
+        pdf_path = root / "scan.pdf"
+        pdf_path.write_bytes(img2pdf.convert([str(image_path)]))
+        result = pdf_inspector.process_pdf_with_ocr(
+            str(pdf_path), offline=True, model_directory=str(models),
+        )
+        assert len(result.pages) == 1, result.pages
 
 
 def main():
@@ -122,6 +169,7 @@ def main():
         finally:
             reopened_workbook.close()
         assert pandas.read_excel(root / "workbook.xlsx")["Value"].iloc[0] == 42
+    check_local_ocr()
     print("Office runtime versions and document round trips passed.")
 
 

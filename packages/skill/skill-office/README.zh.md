@@ -1,5 +1,5 @@
 ---
-description: "渐进加载的单个 Office 技能，内联精简的创作与工具说明，将渲染、转换和重算交给专用工具。"
+description: "渐进加载 Office 与 Python 文档库技能，提供创作指导及内置文档处理库的调用示例。"
 kind: "package-reference"
 ---
 
@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-目录只列出一个 `office` 技能。其说明按需加载，内联涵盖 Word、PowerPoint 和 Excel 的易错点以及 [`document_render`、`document_convert` 和 `document_recalculate`](../../document/tool-document/README.zh.md)，并在末尾附上配置的 Python 环境说明。Web 应用和 SDK profile 挂载该提供者；只有 Desktop 或带主运行时的 SDK 还挂载内置依赖查询。
+目录列出 `office` 和 `python-document-libraries` 两个技能。说明按需加载，分别涵盖 Office 创作和内置 Python 文档处理库，并在末尾附上配置的 Python 环境。Web 应用和 SDK profile 挂载该提供者；只有 Desktop 或带主运行时的 SDK 还挂载内置依赖查询。
 
 ## 目录
 
@@ -26,7 +26,7 @@ kind: "package-reference"
 <a id="use-this-package"></a>
 ## 使用本包
 
-在技能注册表和 `dsh-tool-skill` 旁挂载技能提供者。提供者负责 `office` 说明，并追加 Python 环境说明。说明把操作交给 `document_render`、`document_convert` 和 `document_recalculate`，因此需在本提供者旁组合 [`tool-document`](../../document/tool-document/README.zh.md)。
+在技能注册表和 `dsh-tool-skill` 旁挂载技能提供者。提供者负责 Office 与 Python 文档库说明，并为每个技能追加 Python 环境说明。Office 预览、转换和重算仍需组合 [`tool-document`](../../document/tool-document/README.zh.md)。
 
 ```yaml
 - name: '@deepseek-ai/dsh-skill-office'
@@ -35,23 +35,24 @@ kind: "package-reference"
 
 | 字段 | 默认值 | 含义 |
 |---|---|---|
-| `assetRoot` | 包内 `assets/` | 包含 `office` 技能目录（内有 `SKILL.md`）的绝对路径。 |
-| `pythonEnvironment` | `'workspace-dependencies'` | `office` 技能指引模型使用的 Python；见下文。 |
+| `assetRoot` | 包内 `assets/` | 包含各技能目录（内有 `SKILL.md`）的绝对路径。 |
+| `pythonEnvironment` | `'workspace-dependencies'` | 两个技能指引模型使用的 Python 环境；见下文。 |
 
-`pythonEnvironment` 选择追加到 `office` 技能末尾的一段固定说明。两个取值都先遵守用户或适用 AGENTS.md 明确要求的环境。`'workspace-dependencies'` 指引模型调用 `load_workspace_dependencies`，使用其返回的内置 Python 与库；仅在同时挂载 `dsh-tool-workspace-dependencies` 时使用。只挂载本包而不挂载 `dsh-tool-workspace-dependencies` 的自定义组合必须配置 `pythonEnvironment: user`。`'user'` 指引模型使用项目或用户已有的 PATH 上的 Python，先检查所需库能否 import，缺少时说明需要安装的包，未经用户同意不向全局环境安装。
+`pythonEnvironment` 选择追加到两个技能末尾的固定说明。两个取值都先遵守用户或适用 AGENTS.md 明确要求的环境。`'workspace-dependencies'` 指引模型调用 `load_workspace_dependencies`，使用其返回的内置 Python 与库；仅在同时挂载 `dsh-tool-workspace-dependencies` 时使用。只挂载本包而不挂载 `dsh-tool-workspace-dependencies` 的自定义组合必须配置 `pythonEnvironment: user`。`'user'` 指引模型使用项目或用户已有的 PATH 上的 Python，先检查所需库能否 import，缺少时说明需要安装的包，未经用户同意不向全局环境安装。
 
-相对路径的 `assetRoot` 会阻止注册。目录发现和加载时读取 `office/SKILL.md`。技能文件缺失或无效时，该技能从目录中省略，并记录给出该路径的警告；发现之后文件消失时，加载失败，技能从目录中移除。其他读取错误（例如文件被锁）会使本次发现不完整，由注册表重试。加载说明时不解析任何可执行文件，也不准备引擎；调用 Office 工具时才会报告 LibreOffice Kit 不可用。把转换后的文件复制进工作区时，由 Bash 或 PowerShell 负责审批、沙箱和取消。
+相对路径的 `assetRoot` 会阻止注册。目录发现和加载时读取各个技能的 `SKILL.md`。技能文件缺失或无效时，只省略该技能并记录给出路径的警告；发现之后文件消失时，加载失败并从目录移除。其他读取错误（例如文件被锁）会使本次发现不完整，由注册表重试。加载说明时不解析可执行文件，也不准备引擎；调用 Office 工具时才会报告 LibreOffice Kit 不可用。Python 示例通过已配置的 shell 运行，不安装库。AnyDoc 在本地处理文本型 PDF；扫描件使用单独内置的 PDF Inspector OCR，且仅离线运行。
 
 <a id="progressive-loading"></a>
 ### 渐进加载
 
-模型依据任务选择技能；宿主不会根据文件扩展名注入完整说明。资源完整时，`office` 技能列入目录，可通过 `skill` 加载或由用户以 `/office` 显式调用。加载 `office` 会返回 Word、PowerPoint 和 Excel 易错点的精简内联说明，指出内置 Python 提供 `pypdf` 用于读取现有 PDF，并使三个 Office 工具从下一步开始可用；工具不在列表中时（例如 PTC 模式 resume 或 fork 之后），说明会指示模型重新加载 `office`。python-docx、openpyxl 和 python-pptx 无法打开的旧格式 `.doc`、`.xls`、`.ppt` 文件，先用 `document_convert` 转换。
+模型依据任务选择技能；宿主不会根据文件扩展名注入完整说明。资源完整时，`office` 和 `python-document-libraries` 都列入目录，可通过 `skill` 加载或由用户显式调用。加载 `office` 会返回 Word、PowerPoint 和 Excel 的精简说明，并使三个 Office 工具从下一步开始可用；加载 `python-document-libraries` 则提供 AnyDoc、pikepdf、PyMuPDF、pypdfium2、img2pdf、ReportLab、Matplotlib 和 Beautiful Soup 的基础示例。后者通过配置的 Python 环境和 shell 调用库，不增加专用工具。python-docx、openpyxl 和 python-pptx 无法打开的旧格式 `.doc`、`.xls`、`.ppt` 文件，先用 `document_convert` 转换。
 
 ```mermaid
 flowchart TD
-    A["Initial catalog: one Office summary"]
+    A["Initial catalog: Office and Python library summaries"]
     A -->|Non-Office task| N["Continue without loading Office instructions"]
     A -->|Office task| B["skill(office): inline guidance and tool activation"]
+    A -->|Document extraction or Python library use| L["skill(python-document-libraries): local Python examples"]
 
     B -->|Create or edit| D["Author and validate content, structure and data"]
     D -->|No additional operation needed| F["Deliver"]
@@ -89,6 +90,7 @@ flowchart TD
 | [`src/index.ts`](src/index.ts) | 注册提供者、读取 `SKILL.md`，并追加 Python 环境说明。 |
 
 | [`assets/office/`](assets/office/) | `SKILL.md` 内联 Office 说明与工具激活指引。 |
+| [`assets/python-document-libraries/`](assets/python-document-libraries/) | `SKILL.md` 内置 Python 文档库的基础调用方法。 |
 
 </details>
 
@@ -107,19 +109,20 @@ flowchart TD
 <a id="model-experience"></a>
 ## 模型体验
 
-间接影响：`dsh-tool-skill` 在目录中渲染一行 `office` 摘要，并通过 `skill(office)` 返回完整说明。说明末尾的 Python 环境部分按 `pythonEnvironment` 指向 `load_workspace_dependencies` 或用户已有的 Python。
+间接影响：`dsh-tool-skill` 在目录中渲染技能摘要，并通过 `skill(office)` 或 `skill(python-document-libraries)` 返回完整说明。每个技能末尾的 Python 环境部分按 `pythonEnvironment` 指向 `load_workspace_dependencies` 或用户已有的 Python。
 
 #### KV Cache 影响
 
-技能结果追加到历史中，操作完成后已加载文本或图片仍保留在历史中。挂载 `tool-document` 时，首次成功加载 `office` 会在下一步启用三个工具声明。因技能文件不可读而省略或移除的技能会改变目录，后续步骤会将其作为目录更新发布。字符估算采用 `ceil(字符数 / 4)`：摘要最多 50 token，不含 Python 环境说明的正文为 235 token，含 Python 环境说明的完整 `office` 正文最多 350 token（`'workspace-dependencies'` 为 346 token，`'user'` 为 348 token）。配置不变时，追加的 Python 环境说明保持不变，并计入 `office` 正文。技能包装、通用目录、shell 与 Office 工具声明和 `load_workspace_dependencies` 单独计费；这些估算不等同于服务端 usage。
+技能结果追加到历史中，操作完成后已加载文本或图片仍保留在历史中。挂载 `tool-document` 时，首次成功加载 `office` 会在下一步启用三个工具声明。Python 文档库技能不增加工具声明。因技能文件不可读而省略或移除的技能会改变目录，后续步骤会将其作为目录更新发布。技能正文按需加载，未选择时 Python 调用示例不会进入上下文。
 
 ## 已知限制与后续工作
 
 <a id="known-limitations-and-deferred-work"></a>
 
-- 提供者不安装创作库。
+- 提供者不安装或更新 Python 库。
 - LibreOffice 输出可能不同于原生 Office 应用。
 - 旧格式、加密和启用宏的文件需要适用的独立工作流。
+- 不使用云端 OCR。Windows x64、Linux x64/ARM64 和 macOS 14+ Apple 芯片可通过内置离线 PDF Inspector 处理扫描页；Intel macOS 不支持扫描页 OCR。
 - 被省略的技能只通过 `ctx.logger` 报告；产品界面不会提示用户已安装资源缺失（跟踪 issue #7677）。
 - `SKILL.md` 缺失或元数据无效的技能被判为持久失败，技能目录会在不含它的状态下被缓存；补回文件后，需要重启应用或重新加载插件，该技能才会出现。
 

@@ -1,6 +1,6 @@
 {
   "name": "@deepseek-ai/dsh-skill-office",
-  "description": "Bundled Word, PowerPoint, and Excel workflows and Office operation guidance",
+  "description": "Bundled Office workflows and Python document-library guidance",
   "version": "0.2.3-alpha.4",
   "publishConfig": {
     "access": "public"

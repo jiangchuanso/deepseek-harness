@@ -123,11 +123,18 @@ export function primaryRuntimePayloadDigest(
   target: keyof typeof lock.targets, runtimeLock: typeof lock, pnpmVersion: string | undefined,
 ): string {
   const { pythonVersion, pythonRelease, nodeVersion, wheels, pythonPackages } = runtimeLock
-  // Identity preserves key order within the selected target, wheel records and distribution map, plus wheel-entry order.
+  const ocrTarget = target === 'mac-x64' ? undefined : runtimeLock.ocrRuntime.targets[target]
+  const ocrRuntime = ocrTarget === undefined ? undefined : {
+    pdfiumRelease: runtimeLock.ocrRuntime.pdfiumRelease,
+    onnxRuntimeVersion: runtimeLock.ocrRuntime.onnxRuntimeVersion,
+    model: runtimeLock.ocrRuntime.model,
+    target: ocrTarget,
+  }
+  // Identity preserves selected-target artifacts, shared wheel/distribution inputs and OCR assets.
   // Bump format when extraction or assembly changes payload bytes without changing locked inputs.
   return createHash('sha256').update(JSON.stringify({
-    format: 9, target, pythonVersion, pythonRelease, nodeVersion: pnpmVersion === undefined ? undefined : nodeVersion,
-    artifact: runtimeLock.targets[target], wheels, pythonPackages, pnpm: pnpmVersion,
+    format: 10, target, pythonVersion, pythonRelease, nodeVersion: pnpmVersion === undefined ? undefined : nodeVersion,
+    artifact: runtimeLock.targets[target], wheels, pythonPackages, ocrRuntime, pnpm: pnpmVersion,
   })).digest('hex')
 }
 
@@ -147,6 +154,50 @@ export async function unpackPrimaryRuntimeWheel(archive: string, destination: st
       }
     },
   })
+}
+
+async function preparePrimaryRuntimeOcr(target: PrimaryRuntimeTarget, pythonRoot: string, cache: string): Promise<void> {
+  if (target === 'mac-x64') return
+  const ocrTarget = lock.ocrRuntime.targets[target]
+
+  const root = join(pythonRoot, 'dsh-ocr-runtime')
+  const native = join(root, 'native')
+  const licenses = join(root, 'licenses')
+  const modelRoot = join(root, 'models', lock.ocrRuntime.model.directory)
+  mkdirSync(native, { recursive: true })
+  mkdirSync(licenses, { recursive: true })
+  mkdirSync(modelRoot, { recursive: true })
+  for (const model of lock.ocrRuntime.model.files) {
+    const archive = await downloadPrimaryRuntimeAsset(model.url, model.sha256, cache)
+    cpSync(archive, join(modelRoot, model.name))
+  }
+  const modelLicense = await downloadPrimaryRuntimeAsset(
+    lock.ocrRuntime.model.licenseUrl, lock.ocrRuntime.model.licenseSha256, cache,
+  )
+  cpSync(modelLicense, join(licenses, 'oar-ocr-LICENSE'))
+
+  const staging = mkdtempSync(join(tmpdir(), 'dsh-ocr-'))
+  try {
+    const pdfiumArchive = await downloadPrimaryRuntimeAsset(ocrTarget.pdfiumUrl, ocrTarget.pdfiumSha256, cache)
+    const pdfiumRoot = join(staging, 'pdfium')
+    mkdirSync(pdfiumRoot)
+    await extractTar({ file: pdfiumArchive, cwd: pdfiumRoot })
+    cpSync(join(pdfiumRoot, ...ocrTarget.pdfiumLibrary.split('/')), join(native, basename(ocrTarget.pdfiumLibrary)))
+    cpSync(join(pdfiumRoot, 'LICENSE'), join(licenses, 'pdfium-LICENSE'))
+    cpSync(join(pdfiumRoot, 'licenses'), join(licenses, 'pdfium'), { recursive: true })
+
+    const onnxArchive = await downloadPrimaryRuntimeAsset(ocrTarget.onnxRuntimeUrl, ocrTarget.onnxRuntimeSha256, cache)
+    const onnxRoot = join(staging, 'onnxruntime')
+    mkdirSync(onnxRoot)
+    await extractZip(onnxArchive, { dir: onnxRoot })
+    for (const library of [ocrTarget.onnxRuntimeLibrary, ...ocrTarget.onnxRuntimeSupportLibraries]) {
+      cpSync(join(onnxRoot, ...library.split('/')), join(native, basename(library)))
+    }
+    cpSync(join(onnxRoot, 'onnxruntime', 'LICENSE'), join(licenses, 'onnxruntime-LICENSE'))
+    cpSync(join(onnxRoot, 'onnxruntime', 'ThirdPartyNotices.txt'), join(licenses, 'onnxruntime-ThirdPartyNotices.txt'))
+  } finally {
+    rmSync(staging, { recursive: true, force: true })
+  }
 }
 
 /**
@@ -238,6 +289,7 @@ export async function preparePrimaryRuntime(options: PreparePrimaryRuntimeOption
     for (const wheel of [...lock.targets[target].wheels, ...lock.wheels]) {
       await unpackPrimaryRuntimeWheel(await downloadPrimaryRuntimeAsset(wheel.url, wheel.sha256, paths.downloads), entries.pythonPackages)
     }
+    await preparePrimaryRuntimeOcr(target, join(dependencies, 'python'), paths.downloads)
     prunePrimaryRuntimePythonTests(entries.pythonPackages)
     writeFileSync(join(output, 'runtime.json'), `${JSON.stringify(manifest, undefined, 2)}\n`)
     const destination = join(paths.runtime, 'primary-runtime')

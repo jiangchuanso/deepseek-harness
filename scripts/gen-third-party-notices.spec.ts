@@ -37,6 +37,10 @@ describe('THIRD_PARTY_NOTICES.md', () => {
     expect(generated).toContain('| [`cross-spawn`](https://github.com/moxystudio/node-cross-spawn) | MIT |')
     expect(generated).not.toContain('https://github.com/git@')
     expect(generated).toContain(`| [\`numpy\`](https://github.com/numpy/numpy) | ${primaryRuntimeLock.pythonPackages.numpy} | BSD-3-Clause |`)
+    expect(generated).toContain(`| [\`pdf-inspector\`](https://github.com/firecrawl/pdf-inspector) | ${primaryRuntimeLock.pythonPackages['pdf-inspector']} | MIT |`)
+    expect(generated).toContain('| [ONNX Runtime](https://github.com/microsoft/onnxruntime) | 1.27.0 | MIT; bundled third-party notices |')
+    expect(generated).toContain('| [PDFium](https://pdfium.googlesource.com/pdfium/) | native-v7988 | BSD-3-Clause; bundled component licenses |')
+    expect(generated).toContain('| [PP-OCRv6 Small](https://github.com/GreatV/oar-ocr/releases/tag/v0.7.0) | oar-ocr-v0.7.0 | Apache-2.0 |')
     expect(generated).toContain('## LibreOffice conversion kit')
     expect(generated).toContain('Recipients must have access to those corresponding sources and notices.')
     expect(generated.split('## Development-only npm dependencies')[0]).toContain('| [`chrome-devtools-frontend`]')
@@ -45,6 +49,13 @@ describe('THIRD_PARTY_NOTICES.md', () => {
     // The root manifest links the `tsc-compat` command from `scripts/`; a repository directory is not third-party.
     expect(generated).not.toContain('tsc-compat')
     expect(readFileSync(resolve(root, 'THIRD_PARTY_NOTICES.md'), 'utf8'), 'stale notices — run `pnpm run gen-third-party-notices`').toBe(generated)
+  })
+
+  describe('fork-owner Python distribution authorization', () => {
+    it('authorizes the exact pikepdf distribution selected for the offline document skill', () => {
+      expect(isOwnerAuthorizedRuntime('pikepdf')).toBe(true)
+      expect(isOwnerAuthorizedRuntime('pikepdf-extra')).toBe(false)
+    })
   })
 })
 

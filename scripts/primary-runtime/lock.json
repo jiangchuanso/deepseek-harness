@@ -52,6 +52,10 @@
         {
           "url": "https://files.pythonhosted.org/packages/b4/0a/076843657e46c8f4039ea397ea7b8907a04af41f3d0668bb437f9056c119/firecrawl_anydoc-0.2.5-cp310-abi3-win_amd64.whl",
           "sha256": "1b4db5b51ffc7e9d115841c421107ba51039379b12e69c1b66572cb6213aced1"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/4d/29/646e7cee25752b74dbeb43f4236b0ac2fb367527b90044ad84f2c1becf2a/pdf_inspector-1.27.2-cp38-abi3-win_amd64.whl",
+          "sha256": "b733695b320df12b24fcae9dce2617452e250c4d4a67d607116952aae0681453"
         }
       ]
     },
@@ -104,6 +108,10 @@
         {
           "url": "https://files.pythonhosted.org/packages/90/5d/9abb122a360f1cda580605ffdeb9ccf13cd321a1a418ead3e20c82fdc726/firecrawl_anydoc-0.2.5-cp310-abi3-macosx_11_0_arm64.whl",
           "sha256": "ae64ddc76da8a715949fd0bac229a5b72b5ffcf4ff171f1ee2e79b6dfeb98b55"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/fd/8d/52c480e72d44d4fe47aff38bd0158362337a03892516e8e3783821abdbe7/pdf_inspector-1.27.2-cp38-abi3-macosx_11_0_arm64.whl",
+          "sha256": "c4645a1cd711717004adec312be4ce3bd827634c9d46b861e8c75fbca3b3d3c3"
         }
       ]
     },
@@ -156,6 +164,10 @@
         {
           "url": "https://files.pythonhosted.org/packages/29/d7/ecb1c5f9188341f8bbc92a29e5b7f12da3ac150e7300aacb0b93fc5b41bb/firecrawl_anydoc-0.2.5-cp310-abi3-macosx_10_12_x86_64.whl",
           "sha256": "736d0191e3a9aee4994876781e10993976364ea45776a4c66188423e34ac3e59"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/39/13/a17b3853cb7e248fe998e9b9abeb1dd789a3ecc63b88caf90767944a30ec/pdf_inspector-1.27.2-cp38-abi3-macosx_10_12_x86_64.whl",
+          "sha256": "07c731d5a257b50b072b32247e78e093f57412345484807f4664475ae374d42a"
         }
       ]
     },
@@ -208,6 +220,10 @@
         {
           "url": "https://files.pythonhosted.org/packages/dd/32/9f375976759b61f4d7a3682e3fa65f2da87c94e605c86e1aae3648a01cd6/firecrawl_anydoc-0.2.5-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
           "sha256": "30e1c466f81851e0807c6e87b1e0e17d5e53ec8f4c4c6f166ef2e619f601bfe7"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/9c/10/c63e0ecac32f0d1d92c70d0a6abae67d643d36c67ccb929852c32462589e/pdf_inspector-1.27.2-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+          "sha256": "2da8c47325399a83a386f66f33f1dc1a5a44b6c845e1cb6d1c863540005a1b81"
         }
       ]
     },
@@ -260,6 +276,10 @@
         {
           "url": "https://files.pythonhosted.org/packages/40/60/6e57a1d5109acfacca0144de7fe33fdf01c32f0e9fb5df3d299ad34711e5/firecrawl_anydoc-0.2.5-cp310-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
           "sha256": "2c08f107d45887f6c0fb011261219c6084f874cd8abbb51b4994e5e0f275a4f2"
+        },
+        {
+          "url": "https://files.pythonhosted.org/packages/30/27/f35fa55e0bb4c66a6a1fde91efc9fc2285c84bb583b8651ffe7dbe75b127/pdf_inspector-1.27.2-cp38-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+          "sha256": "e86c4e55a63608a2d94ffff3cc562eb03427b9415d34ff5afa8689362c1b1f8c"
         }
       ]
     }
@@ -412,6 +432,77 @@
     "readability-lxml": "0.9",
     "chardet": "5.2.0",
     "lxml-html-clean": "0.4.2",
-    "firecrawl-anydoc": "0.2.5"
+    "firecrawl-anydoc": "0.2.5",
+    "pdf-inspector": "1.27.2"
+  },
+  "ocrRuntime": {
+    "pdfiumRelease": "native-v7988",
+    "onnxRuntimeVersion": "1.27.0",
+    "model": {
+      "revision": "oar-ocr-v0.7.0",
+      "directory": "pp-ocrv6-small",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://raw.githubusercontent.com/GreatV/oar-ocr/v0.7.0/LICENSE",
+      "licenseSha256": "8a7ec3e5de8c98ead49da38ca820edb995102e95093da040b304413e37b6c607",
+      "files": [
+        {
+          "name": "pp-ocrv6_small_det.onnx",
+          "url": "https://github.com/GreatV/oar-ocr/releases/download/v0.7.0/pp-ocrv6_small_det.onnx",
+          "sha256": "d73e0058b7a8086bbd57f3d10b8bcd4ff95363f67e06e2762b5e814fe9c9410e"
+        },
+        {
+          "name": "pp-ocrv6_small_rec.onnx",
+          "url": "https://github.com/GreatV/oar-ocr/releases/download/v0.7.0/pp-ocrv6_small_rec.onnx",
+          "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634"
+        },
+        {
+          "name": "ppocrv6_dict.txt",
+          "url": "https://github.com/GreatV/oar-ocr/releases/download/v0.7.0/ppocrv6_dict.txt",
+          "sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d"
+        }
+      ]
+    },
+    "targets": {
+      "win-x64": {
+        "pdfiumUrl": "https://github.com/firecrawl/pdfium-rs/releases/download/native-v7988/firecrawl-pdfium-win-x64.tgz",
+        "pdfiumSha256": "6f398552d8021a89078f64466557251a204999177287b876be49877eb8750d50",
+        "pdfiumLibrary": "bin/pdfium.dll",
+        "onnxRuntimeUrl": "https://files.pythonhosted.org/packages/4f/88/8ec9db1a4d126bb8b758992beb40d1249df171917d75f44a327eb5f20dda/onnxruntime-1.27.0-cp312-cp312-win_amd64.whl",
+        "onnxRuntimeSha256": "20c321cf187ba496e648acf6b4cf90b4d398b0d17c2a77fdaeba365b908cc1c1",
+        "onnxRuntimeLibrary": "onnxruntime/capi/onnxruntime.dll",
+        "onnxRuntimeSupportLibraries": []
+      },
+      "mac-arm64": {
+        "pdfiumUrl": "https://github.com/firecrawl/pdfium-rs/releases/download/native-v7988/firecrawl-pdfium-mac-arm64.tgz",
+        "pdfiumSha256": "4168356c2e62ad5e79553e2e9162f5c99949759d90cb83876a50311f0c32b9b3",
+        "pdfiumLibrary": "lib/libpdfium.dylib",
+        "onnxRuntimeUrl": "https://files.pythonhosted.org/packages/c3/b7/dd3a524ed93a820dff1af902d0412957ab12499953333e9daa01af5bc480/onnxruntime-1.27.0-cp312-cp312-macosx_14_0_arm64.whl",
+        "onnxRuntimeSha256": "a14c2ce45312def86b77aea651f46565e45960cf5f0721bfdff449165086ab76",
+        "onnxRuntimeLibrary": "onnxruntime/capi/libonnxruntime.1.27.0.dylib",
+        "onnxRuntimeSupportLibraries": []
+      },
+      "linux-x64": {
+        "pdfiumUrl": "https://github.com/firecrawl/pdfium-rs/releases/download/native-v7988/firecrawl-pdfium-linux-x64.tgz",
+        "pdfiumSha256": "6248189e07bbc33cdeb31976c539a88614307c8a19f3276dbd018efbe5b4a2a2",
+        "pdfiumLibrary": "lib/libpdfium.so",
+        "onnxRuntimeUrl": "https://files.pythonhosted.org/packages/26/81/24dd9b31b0fb912ee19ca53ac1c9764bfd79d58a2ccef564eb693be831a5/onnxruntime-1.27.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+        "onnxRuntimeSha256": "7c65a7438632d55dfbc8a02ee60bd6cf7dd9d1ba05a43d4b851452f32338e194",
+        "onnxRuntimeLibrary": "onnxruntime/capi/libonnxruntime.so.1.27.0",
+        "onnxRuntimeSupportLibraries": [
+          "onnxruntime/capi/libonnxruntime_providers_shared.so"
+        ]
+      },
+      "linux-arm64": {
+        "pdfiumUrl": "https://github.com/firecrawl/pdfium-rs/releases/download/native-v7988/firecrawl-pdfium-linux-arm64.tgz",
+        "pdfiumSha256": "fb67e132abf9a816194bb40cbe1c9e1f6e3bfcaa0b0ef645bf2e6b9f155c8a73",
+        "pdfiumLibrary": "lib/libpdfium.so",
+        "onnxRuntimeUrl": "https://files.pythonhosted.org/packages/84/86/c3b6b17745a1997d784dadc9bd88d713d2e6721139a5a0e885b28cfb79b1/onnxruntime-1.27.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+        "onnxRuntimeSha256": "c6fddce0539a4898c7bef35b052ffd37935b2190e35488eab99ce91887743ea1",
+        "onnxRuntimeLibrary": "onnxruntime/capi/libonnxruntime.so.1.27.0",
+        "onnxRuntimeSupportLibraries": [
+          "onnxruntime/capi/libonnxruntime_providers_shared.so"
+        ]
+      }
+    }
   }
 }

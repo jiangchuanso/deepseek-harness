@@ -1,4 +1,4 @@
-/** Bundled Office workflows and filesystem resources for document authoring and operations. */
+/** Bundled Office and Python document-library workflows. */
 
 import { readFile } from 'node:fs/promises'
 import { isAbsolute, join, sep } from 'node:path'
@@ -8,10 +8,10 @@ import z from '@deepseek-ai/schemastery'
 import { BUNDLED_SKILL_RANK, type SkillCandidate } from '@deepseek-ai/dsh-skill'
 import { parse as parseYaml } from 'yaml'
 
-const SKILL_NAMES = ['office'] as const
+const SKILL_NAMES = ['office', 'python-document-libraries'] as const
 
 /**
- * Python source for Office scripts: `'workspace-dependencies'` directs the model to the bundled interpreter and libraries
+ * Python source for bundled document scripts: `'workspace-dependencies'` directs the model to the bundled interpreter and libraries
  * returned by `load_workspace_dependencies`; `'user'` directs it to an existing project or user Python.
  */
 export type PythonEnvironment = 'workspace-dependencies' | 'user'
@@ -21,17 +21,17 @@ const PYTHON_ENVIRONMENT_SECTIONS: Readonly<Record<PythonEnvironment, string>> =
   user: 'Follow an explicit user or applicable AGENTS.md requirement for a Python environment. Otherwise use the project\'s or user\'s existing Python, such as `python3` or `python` on PATH. Before the first script, check that this Python can import the libraries the workflow needs. If Python or a library is missing, tell the user which packages to install; do not install packages into a global environment without the user\'s agreement.',
 }
 
-/** Office skill resources and Python environment. */
+/** Document skill resources and Python environment. */
 export interface Config {
-  /** Absolute assets directory containing the `office` skill folder; defaults to packaged assets. */
+  /** Absolute assets directory containing the bundled skill folders; defaults to packaged assets. */
   assetRoot?: string
-  /** Python environment named at the end of the `office` skill. @default 'workspace-dependencies' */
+  /** Python environment named at the end of each skill. @default 'workspace-dependencies' */
   pythonEnvironment?: PythonEnvironment
 }
 
 /** Configuration after schema defaults apply. */
 export interface ResolvedConfig extends Config {
-  /** Python environment named at the end of the `office` skill. */
+  /** Python environment named at the end of each skill. */
   pythonEnvironment: PythonEnvironment
 }
 
@@ -68,10 +68,10 @@ function persistentReadFailure(error: unknown): boolean {
 }
 
 /**
- * Register the `office` skill whose `office/SKILL.md` the provider reads from `assetRoot` during catalog discovery and
- * loading; each distinct failure is reported once as a warning. A missing or invalid skill file omits the skill from a
- * complete catalog, and its failed load returns `undefined` and invalidates the catalog. Any other read error leaves
- * discovery incomplete, so the registry retries it, and rejects a load.
+ * Register the bundled document skills whose `SKILL.md` files the provider reads from `assetRoot` during catalog
+ * discovery and loading; each distinct failure is reported once as a warning. A missing or invalid skill file omits
+ * that skill from a complete catalog, and its failed load returns `undefined` and invalidates the catalog. Any other
+ * read error leaves discovery incomplete, so the registry retries it, and rejects a load.
  * @param ctx - Context carrying the skill registry.
  * @param config - Resolved configuration; `assetRoot` falls back to the packaged assets.
  * @throws When `assetRoot` is not absolute.

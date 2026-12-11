@@ -17,9 +17,10 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 const assets = fileURLToPath(new URL('../assets/', import.meta.url))
 const userPython = 'Follow an explicit user or applicable AGENTS.md requirement for a Python environment. Otherwise use the project\'s or user\'s existing Python, such as `python3` or `python` on PATH. Before the first script, check that this Python can import the libraries the workflow needs. If Python or a library is missing, tell the user which packages to install; do not install packages into a global environment without the user\'s agreement.'
 const workspacePython = 'Follow an explicit user or applicable AGENTS.md requirement for a Python environment. Otherwise call `load_workspace_dependencies` and run scripts with its Python executable and bundled libraries. Do not install packages or search for a system Python for the default workflow. If the tool is unavailable, use an already configured environment and report a missing dependency only when it prevents the requested operation.'
-const names = ['office']
+const names = ['office', 'python-document-libraries']
+const otherSkillNames = ['python-document-libraries']
 
-describe('bundled Office skills', () => {
+describe('bundled document skills', () => {
   it('keeps the description and the complete body within the context budgets', async () => {
     const ctx = new Context()
     try {
@@ -41,9 +42,9 @@ describe('bundled Office skills', () => {
     }
   })
 
-  it('packages only the office skill file', async () => {
+  it('packages each skill file in its own directory', async () => {
     expect(await readdir(assets)).toEqual(names)
-    expect(await readdir(join(assets, 'office'))).toEqual(['SKILL.md'])
+    for (const name of names) expect(await readdir(join(assets, name))).toEqual(['SKILL.md'])
   })
 
   it('loads each packaged body and removes all candidates on disposal', async () => {
@@ -67,6 +68,21 @@ describe('bundled Office skills', () => {
     } finally {
       await ctx.fiber.dispose()
     }
+  })
+
+  it('documents basic calls for every bundled Python document library', async () => {
+    const ctx = new Context()
+    try {
+      await ctx.plugin(SkillRegistry)
+      await ctx.plugin(SkillOffice)
+      const content = (await ctx.skills.get('python-document-libraries'))!.content
+      for (const library of ['anydoc', 'pikepdf', 'fitz', 'pypdfium2', 'img2pdf', 'reportlab', 'matplotlib', 'bs4']) {
+        expect(content).toContain(library)
+      }
+      expect(content).toContain('Never use hosted OCR')
+      expect(content).toContain('offline=True')
+      expect(content).toContain('pdf_inspector.process_pdf_with_ocr')
+    } finally { await ctx.fiber.dispose() }
   })
 
   it('loads relocated resources through a real cordis.yml composition', async () => {
@@ -184,7 +200,7 @@ describe('bundled Office skills', () => {
       }
       await rm(skillFile)
       let fiber = await ctx.plugin(SkillOffice, { assetRoot: root })
-      expect(await catalog()).toEqual({ complete: true, names: [] })
+      expect(await catalog()).toEqual({ complete: true, names: otherSkillNames })
       expect(warnings).toEqual([expect.stringMatching(/^skill-office: skill "office" is unavailable: Error: ENOENT.*SKILL\.md/u)])
       await fiber.dispose()
       const invalid: [content: string, failure: string][] = [
@@ -197,7 +213,7 @@ describe('bundled Office skills', () => {
       for (const [content, failure] of invalid) {
         await writeFile(skillFile, content)
         fiber = await ctx.plugin(SkillOffice, { assetRoot: root })
-        expect(await catalog()).toEqual({ complete: true, names: [] })
+        expect(await catalog()).toEqual({ complete: true, names: otherSkillNames })
         expect(warnings.at(-1)).toContain(failure)
         await fiber.dispose()
       }
@@ -209,7 +225,7 @@ describe('bundled Office skills', () => {
       await rm(skillFile)
       expect(await ctx.skills.get('office')).toBeUndefined()
       expect(warnings).toHaveLength(reported + 1)
-      expect(await catalog()).toEqual({ complete: true, names: [] })
+      expect(await catalog()).toEqual({ complete: true, names: otherSkillNames })
       expect(warnings).toHaveLength(reported + 1)
       const provider = registerProvider.mock.calls[0]![0]({ signal: new AbortController().signal, invalidate: () => {} })
       await expect(provider.list({ signal: AbortSignal.abort() })).rejects.toMatchObject({ name: 'AbortError' })
@@ -232,7 +248,7 @@ describe('bundled Office skills', () => {
       expect(await ctx.skills.get('office')).toBeUndefined()
       const snapshot = await ctx.skills.snapshot()
       expect({ complete: snapshot.complete, names: snapshot.skills.map(skill => skill.name) })
-        .toEqual({ complete: true, names: [] })
+        .toEqual({ complete: true, names: otherSkillNames })
     } finally {
       await ctx.fiber.dispose()
       await rm(root, { recursive: true, force: true })
@@ -259,7 +275,7 @@ describe('bundled Office skills', () => {
         await ctx.plugin(SkillOffice, { assetRoot: root })
         const incomplete = await ctx.skills.snapshot()
         expect({ complete: incomplete.complete, names: incomplete.skills.map(skill => skill.name) })
-          .toEqual({ complete: false, names: [] })
+          .toEqual({ complete: false, names: otherSkillNames })
         failRead = false
         const recovered = await ctx.skills.snapshot()
         expect({ complete: recovered.complete, names: recovered.skills.map(skill => skill.name) })
@@ -292,7 +308,7 @@ describe('bundled Office skills', () => {
       // Reading a directory fails with EISDIR, standing in for a lock or permission error.
       await mkdir(skillFile)
       await ctx.plugin(SkillOffice, { assetRoot: root })
-      expect(await catalog()).toEqual({ complete: false, names: [] })
+      expect(await catalog()).toEqual({ complete: false, names: otherSkillNames })
       await rm(skillFile, { recursive: true })
       await writeFile(skillFile, original)
       expect(await catalog()).toEqual({ complete: true, names })
