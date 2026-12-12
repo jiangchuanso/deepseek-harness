@@ -13,7 +13,5 @@ export function prepareDesktopCli(destination: string, platform: 'darwin' | 'win
   const command = join(destination, 'bin', name)
   mkdirSync(join(destination, 'bin'), { recursive: true })
   copyFileSync(join(import.meta.dirname, '..', 'cli', name), command)
-  // Windows launches through the .cmd wrapper; every POSIX target needs the executable bit, which
-  // the repository does not store on `cli/dsh`.
   if (platform !== 'win32') chmodSync(command, 0o755)
 }
