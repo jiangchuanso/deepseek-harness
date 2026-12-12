@@ -96,8 +96,8 @@ describe('desktop build paths', () => {
     })
     const armPaths = desktopTargetBuildPaths('linux-arm64')
     expect(unpackedDesktopPaths(armPaths.unsignedArtifacts, 'linux-arm64')).toEqual({
-      executable: join(armPaths.unsignedArtifacts, 'linux-unpacked', 'deepseek-harness'),
-      resources: join(armPaths.unsignedArtifacts, 'linux-unpacked', 'resources'),
+      executable: join(armPaths.unsignedArtifacts, 'linux-arm64-unpacked', 'deepseek-harness'),
+      resources: join(armPaths.unsignedArtifacts, 'linux-arm64-unpacked', 'resources'),
     })
   })
 

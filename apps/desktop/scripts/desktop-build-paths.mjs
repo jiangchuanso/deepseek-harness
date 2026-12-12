@@ -115,7 +115,8 @@ export function unpackedDesktopPaths(artifacts, target) {
   assertSupportedTarget(target)
   if (target === 'win-x64' || target === 'linux-x64' || target === 'linux-arm64') {
     const windows = target === 'win-x64'
-    const root = join(artifacts, windows ? 'win-unpacked' : 'linux-unpacked')
+    const directory = target === 'linux-arm64' ? 'linux-arm64-unpacked' : 'linux-unpacked'
+    const root = join(artifacts, windows ? 'win-unpacked' : directory)
     return { executable: join(root, windows ? 'DeepSeek Harness.exe' : 'deepseek-harness'), resources: join(root, 'resources') }
   }
   const root = join(artifacts, target === 'mac-arm64' ? 'mac-arm64' : 'mac', 'DeepSeek Harness.app', 'Contents')
