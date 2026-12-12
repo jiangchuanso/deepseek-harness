@@ -270,8 +270,8 @@ export function createElectronBuilderConfig(
     linux: {
       executableArgs: [],
       category: 'Development',
-      // The supported Linux target is the Debian-family arm64 package (Kylin V10 SP1 and compatible).
-      target: ['deb'],
+      // Linux x64 keeps upstream's AppImage feed; the unsigned arm64 lane ships a Kylin deb.
+      target: resolvedArch === 'arm64' ? ['deb'] : ['AppImage'],
       // Kylin's panel and Start menu need a complete hicolor set. Electron-builder's automatic
       // conversion stops at 512px, so ship every size explicitly, including 1024px.
       icon: fileURLToPath(new URL('../resources/icons', import.meta.url)),

@@ -150,8 +150,8 @@ function packageVersion(path: string, label: string): string {
 
 /** A packaging target that owns the signed upload and update feed this repository publishes. */
 type DesktopUpdatePackageTarget = DesktopPackageTarget & {
-  readonly name: DesktopPackageTargetName
-  readonly platform: 'darwin' | 'win32'
+  readonly name: 'mac-arm64' | 'mac-x64' | 'win-x64' | 'linux-x64'
+  readonly platform: 'darwin' | 'win32' | 'linux'
 }
 
 /** Whether one assembled target owns a completion record, upload feed, or updater metadata. */
@@ -203,7 +203,7 @@ export function resolveDesktopPackageTarget(
     throw new Error(`desktop package: unsupported target ${JSON.stringify(name)}; expected ${Object.keys(TARGETS).join(', ')}`)
   }
   const target = TARGETS[name]
-  if (target.platform === 'linux' && (hostPlatform !== 'linux' || hostArch !== 'x64')) {
+  if (name === 'linux-x64' && (hostPlatform !== 'linux' || hostArch !== 'x64')) {
     throw new Error('desktop package: linux-x64 requires a Linux x64 build host')
   }
   if (target.platform === 'win32' && (hostPlatform !== 'win32' || hostArch !== 'x64')) {
@@ -215,7 +215,7 @@ export function resolveDesktopPackageTarget(
   // The bundled runtime graph is installed through the target Electron's own Node, so pnpm
   // resolves optional native packages against the host; a Linux target must build on linux-arm64
   // rather than cross-assembling from another architecture.
-  if (target.platform === 'linux' && (hostPlatform !== 'linux' || hostArch !== 'arm64')) {
+  if (name === 'linux-arm64' && (hostPlatform !== 'linux' || hostArch !== 'arm64')) {
     throw new Error('desktop package: linux-arm64 requires a Linux arm64 build host')
   }
   if (name === 'mac-arm64' && hostArch !== 'arm64') {

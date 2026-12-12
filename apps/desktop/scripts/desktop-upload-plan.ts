@@ -14,6 +14,7 @@ import {
   desktopUpdateMetadataFilename,
   resolveDesktopAutoUpdateConfig,
   resolveDesktopUploadConfig,
+  type DesktopAutoUpdateTarget,
 } from '@deepseek-ai/dsh-desktop-publisher/desktop-auto-update-environment.mjs'
 import { desktopTargetBuildPaths } from './desktop-build-paths.mjs'
 import { validateDesktopBuildVersion } from './desktop-build-version.mjs'
@@ -27,7 +28,7 @@ const TARGETS = {
   'mac-x64': { platform: 'darwin', arch: 'x64' },
   'linux-x64': { platform: 'linux', arch: 'x64' },
   'win-x64': { platform: 'win32', arch: 'x64' },
-} as const satisfies Record<DesktopPackageTargetName, {
+} as const satisfies Record<DesktopAutoUpdateTarget, {
   readonly platform: NodeJS.Platform
   readonly arch: string
 }>
@@ -163,6 +164,7 @@ export async function createDesktopUploadPlan(
   targetName: DesktopPackageTargetName,
   options: DesktopUploadPlanOptions = {},
 ): Promise<DesktopUploadPlan> {
+  if (targetName === 'linux-arm64') throw new Error('desktop upload: linux-arm64 has no update feed')
   const target = TARGETS[targetName]
   if (target === undefined) {
     throw new Error(`desktop upload: unsupported target ${String(targetName)}`)
@@ -179,6 +181,7 @@ export async function createDesktopUploadPlan(
  * @returns Verified artifacts and build identity.
  */
 export async function validateDesktopUploadFiles(targetName: DesktopPackageTargetName, options: DesktopUploadPlanOptions) {
+  if (targetName === 'linux-arm64') throw new Error('desktop upload: linux-arm64 has no update feed')
   const target = TARGETS[targetName]
   const environment = options.environment ?? process.env
   const repositoryRoot = options.repositoryRoot ?? REPOSITORY_ROOT

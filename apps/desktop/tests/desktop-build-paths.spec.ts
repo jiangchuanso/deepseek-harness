@@ -114,7 +114,7 @@ describe('desktop build paths', () => {
     expect(resolveDesktopBuildTarget({}, 'linux', 'x64')).toBe('linux-x64')
     expect(resolveDesktopBuildTarget({}, 'linux', 'arm64')).toBe('linux-arm64')
     expect(desktopTargetPlatform('linux-x64')).toEqual({ platform: 'linux', arch: 'x64' })
-    expect(desktopTargetBuildPaths('linux-arm64')).toContain(join('targets', 'linux-arm64'))
+    expect(desktopTargetBuildPaths('linux-arm64').root).toContain(join('targets', 'linux-arm64'))
     expect(() => desktopTargetBuildPaths('linux-riscv64' as 'mac-x64')).toThrow(/unsupported target/u)
   })
 })

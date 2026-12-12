@@ -356,8 +356,8 @@ The [shared runtime lock](scripts/primary-runtime/lock.json) records each distri
 | [`cssselect`](https://github.com/scrapy/cssselect) | 1.3.0 | BSD-3-Clause |
 | [`cycler`](https://github.com/matplotlib/cycler) | 0.12.1 | BSD-3-Clause |
 | [`et-xmlfile`](https://foss.heptapod.net/openpyxl/et_xmlfile) | 2.0.0 | MIT |
-| [`fonttools`](https://github.com/fonttools/fonttools) | 4.69.1 | MIT |
 | [`firecrawl-anydoc`](https://github.com/firecrawl/anydoc) | 0.2.5 | MIT |
+| [`fonttools`](https://github.com/fonttools/fonttools) | 4.69.1 | MIT |
 | [`idna`](https://github.com/kjd/idna) | 3.21 | BSD-3-Clause |
 | [`img2pdf`](https://gitlab.com/mattgwwalker/img2pdf) | 0.6.3 | LGPL-3.0-or-later |
 | [`kiwisolver`](https://github.com/nucleic/kiwi) | 1.5.1 | BSD-3-Clause |
