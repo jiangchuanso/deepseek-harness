@@ -113,7 +113,7 @@ export function preparedElectronExecutable(directory, platform) {
  */
 export function unpackedDesktopPaths(artifacts, target) {
   assertSupportedTarget(target)
-  if (target === 'win-x64' || target === 'linux-x64') {
+  if (target === 'win-x64' || target === 'linux-x64' || target === 'linux-arm64') {
     const windows = target === 'win-x64'
     const root = join(artifacts, windows ? 'win-unpacked' : 'linux-unpacked')
     return { executable: join(root, windows ? 'DeepSeek Harness.exe' : 'deepseek-harness'), resources: join(root, 'resources') }
