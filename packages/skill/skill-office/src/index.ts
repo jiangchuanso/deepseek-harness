@@ -8,7 +8,7 @@ import z from '@deepseek-ai/schemastery'
 import { BUNDLED_SKILL_RANK, type SkillCandidate } from '@deepseek-ai/dsh-skill'
 import { parse as parseYaml } from 'yaml'
 
-const SKILL_NAMES = ['office', 'python-document-libraries'] as const
+const SKILL_NAMES = ['office'] as const
 
 /**
  * Python source for bundled document scripts: `'workspace-dependencies'` directs the model to the bundled interpreter and libraries

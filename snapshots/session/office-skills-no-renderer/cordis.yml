@@ -10,6 +10,11 @@
       config:
         assetRoot: !!js process.cwd() + '/office-skills'
 
+    - id: skill-python-libraries
+      name: '@deepseek-ai/dsh-skill-python-libraries'
+      config:
+        assetRoot: !!js process.cwd() + '/office-skills'
+
 - id: llm-deepseek
   config:
     thinking: enabled

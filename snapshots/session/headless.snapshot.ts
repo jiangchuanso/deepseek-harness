@@ -573,7 +573,9 @@ const workspaceSetups: Record<string, (cwd: string) => Promise<void>> = {
     await copyFile(join(repoRoot, 'packages/sandbox/sandbox-windows-acl/assets/diagnose-windows-sandbox-acl/SKILL.md'), target)
   },
   async 'office-skills'(cwd) {
-    await cp(join(repoRoot, 'packages/skill/skill-office/assets'), join(cwd, 'office-skills'), { recursive: true })
+    const target = join(cwd, 'office-skills')
+    await cp(join(repoRoot, 'packages/skill/skill-office/assets'), target, { recursive: true })
+    await cp(join(repoRoot, 'packages/skill/skill-python-libraries/assets'), target, { recursive: true })
   },
   async 'office-retired-ptc'(cwd) {
     await workspaceSetups['office-skills']!(cwd)

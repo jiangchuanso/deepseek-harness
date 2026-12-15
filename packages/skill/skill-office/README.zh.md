@@ -9,7 +9,7 @@ kind: "package-reference"
 
 ## 概述
 
-目录列出 `office` 和 `python-document-libraries` 两个技能。说明按需加载，分别涵盖 Office 创作和内置 Python 文档处理库，并在末尾附上配置的 Python 环境。Web 应用和 SDK profile 挂载该提供者；只有 Desktop 或带主运行时的 SDK 还挂载内置依赖查询。
+目录列出 `office` 技能。Python 文档库指引现由 [`@deepseek-ai/dsh-skill-python-libraries`](../skill-python-libraries/README.zh.md) 提供。Web 应用和 SDK profile 挂载两个提供器；只有 Desktop 或带主运行时的 SDK 还挂载内置依赖查询。
 
 ## 目录
 

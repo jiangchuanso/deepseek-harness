@@ -97,6 +97,22 @@ if len(pdf):
 
 Choose one PDF renderer for a task; do not render every page at high resolution unless requested. Check page counts and output sizes before returning generated files.
 
+## Process images
+
+Use Pillow (`PIL`) for local image inspection, resizing, cropping, rotation, format conversion, and compositing:
+
+```python
+from PIL import Image, ImageOps
+
+with Image.open(input_path) as image:
+    image = ImageOps.exif_transpose(image)
+    print(image.size, image.mode)
+    image.thumbnail((1600, 1600))
+    image.convert("RGB").save(output_path, "JPEG", quality=90)
+```
+
+Keep the source file unchanged unless the user asks to replace it. Preserve transparency with PNG, and check output size before returning generated images. Combine image files into PDFs with `img2pdf` below; render PDF pages to images with PyMuPDF or pypdfium2 above.
+
 ## Create PDFs and charts
 
 Use `img2pdf` to combine image files into a PDF without re-encoding their image data:

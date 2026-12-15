@@ -1,0 +1,55 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/skill/skill-python-libraries/README.md
+/:
+  en: 40126aca7db06f5e
+  zh: 5a5f5849fb7d3f84
+/deepseek-ai-dsh-skill-python-libraries:
+  en: 7d283a9034653d9e
+  zh: 1760bfdde281e1db
+/deepseek-ai-dsh-skill-python-libraries/summary:
+  en: e588c83bd8c416da
+  zh: a106f852d2a31b8c
+/deepseek-ai-dsh-skill-python-libraries/table-of-contents:
+  en: b563e4ec4727d0de
+  zh: 0b283b30acc898ed
+/deepseek-ai-dsh-skill-python-libraries/use-this-package:
+  en: f711439412b1b7f9
+  zh: abdcbc8cb244ac4d
+/deepseek-ai-dsh-skill-python-libraries/use-this-package/when-to-choose-it:
+  en: 08d1b720d87f43a8
+  zh: 17310266c31fe9c4
+/deepseek-ai-dsh-skill-python-libraries/use-this-package/enable-the-plugin:
+  en: 4bb53b1b5d6a2205
+  zh: 6300293943a25865
+/deepseek-ai-dsh-skill-python-libraries/use-this-package/what-the-python-libraries-skill-provides:
+  en: 44d6fd3789af2fed
+  zh: e4ed86618059e03e
+/deepseek-ai-dsh-skill-python-libraries/use-this-package/observable-success-and-failures:
+  en: 2ef01ca9e4ff71e0
+  zh: 6b5f459f8fedf826
+/deepseek-ai-dsh-skill-python-libraries/understand-the-implementation:
+  en: ee4615a04fa6503d
+  zh: ee2c5fb2204a43cf
+/deepseek-ai-dsh-skill-python-libraries/understand-the-implementation/design-concept:
+  en: c98f03f772d4bb6c
+  zh: 978a3625d4295908
+/deepseek-ai-dsh-skill-python-libraries/understand-the-implementation/source-map:
+  en: 93383474958283ee
+  zh: de838b4a22622541
+/deepseek-ai-dsh-skill-python-libraries/further-exploration:
+  en: e459a6ccd6ee83b1
+  zh: 92228b1130ae6a00
+/deepseek-ai-dsh-skill-python-libraries/model-experience:
+  en: 9a134a6301997f14
+  zh: 6eaa7445cf903521
+/deepseek-ai-dsh-skill-python-libraries/model-experience/kv-cache-effect:
+  en: c1cdb877eef74806
+  zh: 6211b2b81fb4f0e7
+/deepseek-ai-dsh-skill-python-libraries/known-limitations-and-deferred-work:
+  en: 92f9592085729883
+  zh: 1c99d219f96fb533
+/deepseek-ai-dsh-skill-python-libraries/known-limitations-and-deferred-work/dev-note:
+  en: 8cf8ba3f3af775cd
+  zh: 14ff2dc483bb2cd9

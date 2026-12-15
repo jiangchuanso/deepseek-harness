@@ -17,8 +17,8 @@ vi.mock('node:fs/promises', async (importOriginal) => {
 const assets = fileURLToPath(new URL('../assets/', import.meta.url))
 const userPython = 'Follow an explicit user or applicable AGENTS.md requirement for a Python environment. Otherwise use the project\'s or user\'s existing Python, such as `python3` or `python` on PATH. Before the first script, check that this Python can import the libraries the workflow needs. If Python or a library is missing, tell the user which packages to install; do not install packages into a global environment without the user\'s agreement.'
 const workspacePython = 'Follow an explicit user or applicable AGENTS.md requirement for a Python environment. Otherwise call `load_workspace_dependencies` and run scripts with its Python executable and bundled libraries. Do not install packages or search for a system Python for the default workflow. If the tool is unavailable, use an already configured environment and report a missing dependency only when it prevents the requested operation.'
-const names = ['office', 'python-document-libraries']
-const otherSkillNames = ['python-document-libraries']
+const names = ['office']
+const otherSkillNames: string[] = []
 
 describe('bundled document skills', () => {
   it('keeps the description and the complete body within the context budgets', async () => {
@@ -68,21 +68,6 @@ describe('bundled document skills', () => {
     } finally {
       await ctx.fiber.dispose()
     }
-  })
-
-  it('documents basic calls for every bundled Python document library', async () => {
-    const ctx = new Context()
-    try {
-      await ctx.plugin(SkillRegistry)
-      await ctx.plugin(SkillOffice)
-      const content = (await ctx.skills.get('python-document-libraries'))!.content
-      for (const library of ['anydoc', 'pikepdf', 'fitz', 'pypdfium2', 'img2pdf', 'reportlab', 'matplotlib', 'bs4']) {
-        expect(content).toContain(library)
-      }
-      expect(content).toContain('Never use hosted OCR')
-      expect(content).toContain('offline=True')
-      expect(content).toContain('pdf_inspector.process_pdf_with_ocr')
-    } finally { await ctx.fiber.dispose() }
   })
 
   it('loads relocated resources through a real cordis.yml composition', async () => {

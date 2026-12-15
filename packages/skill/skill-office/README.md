@@ -9,7 +9,7 @@ English | [中文](README.zh.md)
 
 ## Summary
 
-The catalog lists an `office` skill and a `python-document-libraries` skill. Their instructions load on demand, cover Office authoring and the bundled Python document-processing libraries, and end with the configured Python environment. The Web application and SDK profiles mount the provider; only Desktop, or an SDK with a primary runtime, also mounts the bundled dependency query.
+The catalog lists the `office` skill. Python document-library guidance now comes from [`@deepseek-ai/dsh-skill-python-libraries`](../skill-python-libraries/README.md). The Web application and SDK profiles mount both providers; only Desktop, or an SDK with a primary runtime, also mounts the bundled dependency query.
 
 ## Table of Contents
 

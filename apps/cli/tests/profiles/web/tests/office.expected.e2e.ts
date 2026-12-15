@@ -6,6 +6,7 @@ it('mounts Office skills without bundled authoring dependencies in ordinary Web'
   await withDefaultWeb(test, async ({ request }) => {
     const roster = await request('roster')
     expect(roster.plugins.some(plugin => plugin.name === 'skill-office')).toBe(true)
+    expect(roster.plugins.some(plugin => plugin.name === 'skill-python-libraries')).toBe(true)
     for (const name of ['office-commands', 'tool-workspace-dependencies']) {
       expect(roster.plugins.some(plugin => plugin.name === name)).toBe(false)
     }

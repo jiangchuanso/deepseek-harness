@@ -88,6 +88,7 @@ LEGACY_CUSTOM_DISABLED_ROWS = (
     "skill",
     "skill-filesystem",
     "skill-office",
+    "skill-python-libraries",
     "workspace-dependencies",
     "time-context",
     "tool-ask-user",
@@ -1027,6 +1028,7 @@ def _smoke_sdk_authoring_cached(base_url: str, executable: Path, update_snapshot
             ]
             if mode == "disabled":
                 patch_rows.append({"id": "skill-office", "disabled": True})
+                patch_rows.append({"id": "skill-python-libraries", "disabled": True})
             patch.write_text(json.dumps(patch_rows))
             first = len(MockModelHandler.requests)
             with DeepSeekHarness(
