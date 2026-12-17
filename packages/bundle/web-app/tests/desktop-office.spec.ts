@@ -20,7 +20,6 @@ import type { Session as SessionInterface } from '@deepseek-ai/dsh-session'
 import { resolveKitModule } from '@deepseek-ai/dsh-office-kit/src/locate.ts'
 import SkillRegistry from '@deepseek-ai/dsh-skill'
 import * as SkillOffice from '@deepseek-ai/dsh-skill-office'
-import * as SkillPythonLibraries from '@deepseek-ai/dsh-skill-python-libraries'
 import SystemPrompt from '@deepseek-ai/dsh-system-prompt'
 import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native'
 import * as ToolDocument from '@deepseek-ai/dsh-tool-document'
@@ -37,9 +36,8 @@ vi.mock('@deepseek-ai/dsh-office-kit/src/locate.ts', async (original) => {
 })
 
 const assets = fileURLToPath(new URL('../../../skill/skill-office/assets/', import.meta.url))
-const pythonAssets = fileURLToPath(new URL('../../../skill/skill-python-libraries/assets/', import.meta.url))
-const names = ['office', 'python-document-libraries']
-const ROWS = ['office-kit', 'tool-document', 'workspace-dependencies', 'skill-office', 'skill-python-libraries']
+const names = ['office']
+const ROWS = ['office-kit', 'tool-document', 'workspace-dependencies', 'skill-office']
 const OFFICE_TOOLS = ['document_convert', 'document_recalculate', 'document_render']
 
 afterEach(() => { vi.unstubAllEnvs() })
@@ -91,11 +89,10 @@ async function boot(profile: string, primaryRuntime: (root: string) => string | 
   await ctx.plugin(Loader).await()
   ctx.loader.builtins.dependencies = WorkspaceDependencies
   ctx.loader.builtins.office = SkillOffice
-  ctx.loader.builtins.pythonLibraries = SkillPythonLibraries
   ctx.loader.builtins.officeKit = OfficeKit
   ctx.loader.builtins.toolOffice = ToolDocument
   const builtin: Record<string, string> = {
-    'office-kit': 'cordis:officeKit', 'tool-document': 'cordis:toolOffice', 'workspace-dependencies': 'cordis:dependencies', 'skill-office': 'cordis:office', 'skill-python-libraries': 'cordis:pythonLibraries',
+    'office-kit': 'cordis:officeKit', 'tool-document': 'cordis:toolOffice', 'workspace-dependencies': 'cordis:dependencies', 'skill-office': 'cordis:office',
   }
   const hostRows = loadOverlayPatches('desktop-office', fileURLToPath(new URL('../cordis.patch.yml', import.meta.url)))
     .flatMap(patch => patch.insert ?? []).filter(row => ROWS.includes(row.id))
@@ -127,13 +124,11 @@ async function convertReport(ctx: Context, workspace: string, callId: string) {
 it('mounts packaged Desktop skills with the primary runtime Python beside the Office tools', async () => {
   const { ctx, root } = await boot('desktop', root => join(root, 'primary-runtime'))
   expect(ctx.loader.resolve('skill-office').fiber?.effectiveConfig).toStrictEqual({ pythonEnvironment: 'workspace-dependencies' })
-  expect(ctx.loader.resolve('skill-python-libraries').fiber?.effectiveConfig).toStrictEqual({ pythonEnvironment: 'workspace-dependencies' })
   expect(ctx.loader.resolve('workspace-dependencies').fiber?.effectiveConfig).toEqual({
     source: join(root, 'primary-runtime'), root: join(root, 'home', 'dsh-runtimes', 'dsh-primary-runtime'),
   })
   expect((await ctx.skills.list()).map(skill => skill.name)).toEqual(names)
   expect((await ctx.skills.get('office'))?.resourceBase).toEqual({ kind: 'directory', path: join(assets, 'office').split(sep).join('/') })
-  expect((await ctx.skills.get('python-document-libraries'))?.resourceBase).toEqual({ kind: 'directory', path: join(pythonAssets, 'python-document-libraries').split(sep).join('/') })
   expect(ctx.tools.getAll().map(tool => tool.name).sort()).toEqual([...OFFICE_TOOLS, 'load_workspace_dependencies'])
   expect(ctx.officeKit.outputDirectory).toBe(join(root, 'home', 'office-kit', 'outputs'))
   const office = (await ctx.skills.get('office'))?.content

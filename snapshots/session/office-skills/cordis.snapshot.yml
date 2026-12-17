@@ -65,11 +65,6 @@
       config:
         assetRoot: !!js process.cwd() + '/office-skills'
 
-    - id: skill-python-libraries
-      name: '@deepseek-ai/dsh-skill-python-libraries'
-      disabled: false
-      config:
-        assetRoot: !!js process.cwd() + '/office-skills'
 
 - id: tool-bash
   disabled: true
