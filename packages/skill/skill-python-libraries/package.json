@@ -22,7 +22,6 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "cordis.patch.yml",
     "locale/*.json",
     "lib/index.js",
     "assets",
@@ -32,12 +31,6 @@
     "src"
   ],
   "license": "MIT",
-  "dsh": {
-    "bundle": {
-      "patch": "./cordis.patch.yml",
-      "listedByDefault": true
-    }
-  },
   "peerDependencies": {
     "@deepseek-ai/dsh-skill": "workspace:*",
     "@deepseek-ai/cordis": "workspace:~"
