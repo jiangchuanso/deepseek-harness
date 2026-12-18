@@ -31,6 +31,7 @@ export const parityExceptions: readonly ParityException[] = [
   { kind: 'config', key: 'workspace-dependencies:/config/source', reason: primaryRuntime },
   { kind: 'config', key: 'workspace-dependencies:/config/root', reason: primaryRuntime },
   { kind: 'config', key: 'skill-office:/config/pythonEnvironment', reason: primaryRuntime },
+  { kind: 'config', key: 'skill-python-libraries:/config/pythonEnvironment', reason: primaryRuntime },
   { kind: 'config', key: 'hmr:/disabled',
     reason: 'The SDK disables HMR so one stdio connection never observes its server or agent dependencies replaced; plugin_manager changes report restart-required instead of applied.' },
   { kind: 'config', key: 'session-title-llm:/disabled',
@@ -104,6 +105,7 @@ export const presetConfigParityExceptions: readonly ParityException[] = [
   { kind: 'config', key: 'workspace-dependencies:/config/source', reason: primaryRuntime },
   { kind: 'config', key: 'workspace-dependencies:/config/root', reason: primaryRuntime },
   { kind: 'config', key: 'skill-office:/config/pythonEnvironment', reason: primaryRuntime },
+  { kind: 'config', key: 'skill-python-libraries:/config/pythonEnvironment', reason: primaryRuntime },
   ...desktopOnlyRows(
     'Computer use is a built-in Web and Desktop setting, off by default, whose rows load the native providers and window previews; the SDK reaches Computer use through the cua-mcp profile instead.',
     ['ui-cua', 'cua-runtime'],

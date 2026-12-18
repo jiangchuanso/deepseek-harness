@@ -1,8 +1,7 @@
-# Optional bundle layer for the shipped Python document-library skill.
-# Enabling this bundle in the plugin page mounts the provider; disabling it
-# removes the skill from the session catalog.
-- insert:
-    - id: skill-python-libraries
-      name: '@deepseek-ai/dsh-skill-python-libraries'
-      config:
-        pythonEnvironment: !!js "process.env.DSH_PRIMARY_RUNTIME ? 'workspace-dependencies' : 'user'"
+# Display/management layer for the shipped Python document-library skill.
+# The plugin row is already mounted by the web-app and SDK bundle patches; this
+# patch declares the same row so the plugin page can show and manage it.
+- id: skill-python-libraries
+  name: '@deepseek-ai/dsh-skill-python-libraries'
+  config:
+    pythonEnvironment: !!js "process.env.DSH_PRIMARY_RUNTIME ? 'workspace-dependencies' : 'user'"

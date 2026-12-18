@@ -72,6 +72,11 @@
       config:
         pythonEnvironment: !!js "process.env.DSH_PRIMARY_RUNTIME ? 'workspace-dependencies' : 'user'"
 
+    - id: skill-python-libraries
+      name: '@deepseek-ai/dsh-skill-python-libraries'
+      config:
+        pythonEnvironment: !!js "process.env.DSH_PRIMARY_RUNTIME ? 'workspace-dependencies' : 'user'"
+
 # The skill catalog lists dsh-doc, as the Desktop standard, PTC, and Creator
 # presets do; its instructions load only when the model calls `skill`. The
 # path resolves through this package's `@deepseek-ai/dsh-agent-preset`

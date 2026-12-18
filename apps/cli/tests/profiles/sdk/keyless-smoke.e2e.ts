@@ -645,10 +645,18 @@ it.each(['unset', 'empty', 'full', 'python-only', 'python-only-patched', 'wrong-
   const cliPatch = join(root, 'cli.patch.yml')
   const packagedSkills = join(repoRoot, 'packages/skill/skill-office/assets')
   const patchedSkills = join(root, 'patched-skills')
-  if (mode === 'python-only-patched') await cp(packagedSkills, patchedSkills, { recursive: true })
-  // This patch replaces the row's config with only assetRoot; the skill-office default keeps directing the model to
+  if (mode === 'python-only-patched') {
+    await cp(packagedSkills, patchedSkills, { recursive: true })
+    await cp(join(repoRoot, 'packages/skill/skill-python-libraries/assets'), patchedSkills, { recursive: true })
+  }
+  // This patch replaces each row's config with only assetRoot; the shipped defaults keep directing the model to
   // the bundled environment.
-  await writeFile(cliPatch, JSON.stringify(mode === 'python-only-patched' ? [{ id: 'skill-office', config: { assetRoot: patchedSkills } }] : []))
+  await writeFile(cliPatch, JSON.stringify(mode === 'python-only-patched'
+    ? [
+      { id: 'skill-office', config: { assetRoot: patchedSkills } },
+      { id: 'skill-python-libraries', config: { assetRoot: patchedSkills } },
+    ]
+    : []))
   const officeLaunch = resolveExampleLaunch({
     srcBin: fileURLToPath(new URL('../../../src/bin.ts', import.meta.url)), mode: 'lib',
     configArgs: ['--profile', 'sdk', '--patch', cliPatch],
