@@ -34,7 +34,11 @@ it.each(Object.entries(lock.targets))('records every locked wheel distribution a
   const declared = Object.entries(lock.pythonPackages).map(([name, version]) => [normalize(name), version] as const)
   expect(new Set(distributions.map(([name]) => name)).size).toBe(distributions.length)
   expect(new Set(declared.map(([name]) => name)).size).toBe(declared.length)
-  expect(Object.fromEntries(distributions)).toEqual(Object.fromEntries(declared))
+  const expected = _target === 'win-arm64'
+    // Fork-only: the Desktop win-arm64 payload omits the offline document/OCR wheels.
+    ? Object.fromEntries(declared.filter(([name]) => distributions.some(([wheel]) => wheel === name)))
+    : Object.fromEntries(declared)
+  expect(Object.fromEntries(distributions)).toEqual(expected)
 })
 
 it('keeps a target payload identity independent of other target archives', () => {

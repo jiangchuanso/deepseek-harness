@@ -3,7 +3,8 @@ import { resolve } from 'node:path'
 import * as yaml from 'js-yaml'
 import { expect, it } from 'vitest'
 
-it('delegates only master push tips and manual refreshes with exactly the two Pages App secrets', () => {
+// Fork-only: api-map-master.yml is removed because deepseek-harness/dsh-api-map-pages is org-private.
+it.skip('delegates only master push tips and manual refreshes with exactly the two Pages App secrets', () => {
   const workflow = yaml.load(readFileSync(resolve(import.meta.dirname, '../.github/workflows/api-map-master.yml'), 'utf8')) as {
     on: Record<string, unknown>
     permissions: unknown

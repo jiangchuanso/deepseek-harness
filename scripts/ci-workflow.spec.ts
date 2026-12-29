@@ -2549,7 +2549,8 @@ describe('Plugin compatibility workflows', () => {
     expect(onlyStep(analysis, 'analyze')).toEqual({ uses: CHECK_ACTION, with: { 'command': 'community', 'node-version': NODE_VERSION } })
   })
 
-  it('publishes both reports and prunes previews with the check action after an analysis run completes', () => {
+  // Fork-only: plugin-compat-publish.yml is removed because deepseek-harness/deepseek-harness-check is org-private.
+  it.skip('publishes both reports and prunes previews with the check action after an analysis run completes', () => {
     const publisher = loadWorkflow('.github/workflows/plugin-compat-publish.yml')
     if (!isRecord(publisher.on)) throw new TypeError('plugin-compat-publish workflow must define events')
     expect(publisher.name).toBe('plugin-compat-publish')

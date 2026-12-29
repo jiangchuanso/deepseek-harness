@@ -7,7 +7,7 @@ kind: "package-reference"
 
 [English](README.md) | 中文
 
-## 摘要
+## 概述
 
 智能体可以从该内置提供器加载 `python-document-libraries` 技能，使用 DeepSeek Harness 随附的离线 Python 库完成文档转换、PDF 检查与渲染、本地 OCR、图片处理、图表生成和 HTML 解析。提供器从包内资产读取技能，并在末尾附加配置的 Python 环境说明。
 
@@ -99,6 +99,6 @@ kind: "package-reference"
 
 macOS Intel 没有本地 OCR。绝不使用 hosted OCR。浏览器渲染库和大型本地语义检索模型不属于该载荷。
 
-### 开发说明
+### 开发备注
 
 随包 Python 发行版版本来自共享主运行时锁；库集合变化时须更新第三方声明生成器。

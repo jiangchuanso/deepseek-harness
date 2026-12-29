@@ -123,7 +123,10 @@ export function primaryRuntimePayloadDigest(
   target: keyof typeof lock.targets, runtimeLock: typeof lock, pnpmVersion: string | undefined,
 ): string {
   const { pythonVersion, pythonRelease, nodeVersion, wheels, pythonPackages } = runtimeLock
-  const ocrTarget = target === 'mac-x64' ? undefined : runtimeLock.ocrRuntime.targets[target]
+  // Offline OCR assets are pinned only for mac-arm64, linux-x64, linux-arm64, and win-x64.
+  const ocrTarget = target === 'mac-x64' || target === 'win-arm64'
+    ? undefined
+    : runtimeLock.ocrRuntime.targets[target]
   const ocrRuntime = ocrTarget === undefined ? undefined : {
     pdfiumRelease: runtimeLock.ocrRuntime.pdfiumRelease,
     onnxRuntimeVersion: runtimeLock.ocrRuntime.onnxRuntimeVersion,
@@ -157,7 +160,7 @@ export async function unpackPrimaryRuntimeWheel(archive: string, destination: st
 }
 
 async function preparePrimaryRuntimeOcr(target: PrimaryRuntimeTarget, pythonRoot: string, cache: string): Promise<void> {
-  if (target === 'mac-x64') return
+  if (target === 'mac-x64' || target === 'win-arm64') return
   const ocrTarget = lock.ocrRuntime.targets[target]
 
   const root = join(pythonRoot, 'dsh-ocr-runtime')
