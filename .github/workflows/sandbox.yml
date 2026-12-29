@@ -58,11 +58,9 @@ jobs:
           - os: macos-latest
             runner: seatbelt
     name: sandbox e2e (${{ matrix.runner }}, ${{ matrix.os }})
-    # Fork-only: GitHub-hosted macOS runners are never assigned here; queued
-    # jobs are cancelled after 15 minutes without starting a step.
-    if: matrix.runner != 'seatbelt' || github.repository == 'deepseek-ai/deepseek-harness'
     runs-on: >-
-      ${{ matrix.runner == 'bwrap' && vars.DSH_CI_FAILOVER_LINUX == 'blacksmith'
+      ${{ matrix.runner == 'seatbelt' && github.repository != 'deepseek-ai/deepseek-harness' && 'ubuntu-latest'
+          || matrix.runner == 'bwrap' && vars.DSH_CI_FAILOVER_LINUX == 'blacksmith'
           && 'blacksmith-4vcpu-ubuntu-2404'
           || matrix.os }}
     timeout-minutes: 20
@@ -99,6 +97,9 @@ jobs:
           pnpm --dir native/system run build:native
 
       - name: Sandbox e2e (real kernel confinement, world-verified)
+        # Fork-only: GitHub-hosted macOS runners are never assigned here; queued
+        # jobs are cancelled after 15 minutes without starting a step.
+        if: matrix.runner != 'seatbelt' || github.repository == 'deepseek-ai/deepseek-harness'
         # NO_COLOR: vitest force-enables ANSI color under GITHUB_ACTIONS even
         # without a TTY, which would thread escape codes through the summary
         # line the run-guard greps.
