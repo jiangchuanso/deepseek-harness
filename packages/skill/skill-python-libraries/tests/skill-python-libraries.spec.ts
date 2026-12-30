@@ -16,8 +16,8 @@ describe('dsh-skill-python-libraries', () => {
   it('packages one directory skill and removes it on disposal', async () => {
     const ctx = new Context()
     try {
-      await ctx.plugin(SkillRegistry)
-      const fiber = await ctx.plugin(SkillPythonLibraries)
+      await ctx.use(SkillRegistry)
+      const fiber = await ctx.use(SkillPythonLibraries)
       expect(await ctx.skills.list()).toEqual([{
         name: 'python-document-libraries',
         description,
@@ -40,8 +40,8 @@ describe('dsh-skill-python-libraries', () => {
     expect(await readdir(join(assets, 'python-document-libraries'))).toEqual(['SKILL.md'])
     const ctx = new Context()
     try {
-      await ctx.plugin(SkillRegistry)
-      await ctx.plugin(SkillPythonLibraries, { pythonEnvironment: 'user' })
+      await ctx.use(SkillRegistry)
+      await ctx.use(SkillPythonLibraries, { pythonEnvironment: 'user' })
       const content = (await ctx.skills.get('python-document-libraries'))!.content
       expect(content.endsWith(`\n\n## Python environment\n\n${userPython}`)).toBe(true)
       for (const library of ['anydoc', 'pikepdf', 'fitz', 'pypdfium2', 'img2pdf', 'reportlab', 'matplotlib', 'bs4', 'PIL']) {
