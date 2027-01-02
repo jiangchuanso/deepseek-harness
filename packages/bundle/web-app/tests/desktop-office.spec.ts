@@ -88,7 +88,7 @@ async function boot(profile: string, primaryRuntime: (root: string) => string | 
   await ctx.use(SkillRegistry)
   await ctx.use(LocalFileSystem, { cwd: workspace })
   ctx.baseUrl = 'file:///'
-  await ctx.use(Loader).await()
+  await ctx.use(Loader)
   ctx.loader.builtins.dependencies = WorkspaceDependencies
   ctx.loader.builtins.office = SkillOffice
   ctx.loader.builtins.pythonLibraries = SkillPythonLibraries
@@ -159,7 +159,7 @@ it('mounts the preset Office tools without the Office kit row and reaches the se
   const { ctx, workspace, entries } = await boot('web', () => undefined, ROWS.filter(id => id !== 'office-kit'))
   vi.mocked(resolveKitModule).mockClear()
   await writeFile(join(workspace, 'report.docx'), 'docx bytes')
-  await ctx.loader.resolve('tool-document').fiber!.await()
+  await ctx.loader.resolve('tool-document').fiber!
   expect(ctx.tools.getAll().map(tool => tool.name).sort()).toEqual(OFFICE_TOOLS)
   const convert = () => convertReport(ctx, workspace, 'office-without-service')
   expect((await convert()).content).toEqual([{ type: 'text', text: 'Error: cannot convert "report.docx": The document converter is unavailable.'
@@ -187,7 +187,7 @@ it('mounts Office skills with packaged defaults and the user Python outside the 
 it('mounts packaged Office skills with the user Python in a Desktop profile launched without a primary runtime', async () => {
   const { ctx } = await boot('desktop', () => undefined)
   // Both rows evaluate their expressions without a TypeError and validate their configuration.
-  await ctx.loader.resolve('skill-office').fiber!.await()
+  await ctx.loader.resolve('skill-office').fiber!
   expect(ctx.loader.resolve('workspace-dependencies').disabled).toBe(true)
   expect(ctx.loader.resolve('workspace-dependencies').fiber).toBeUndefined()
   expect(ctx.loader.resolve('skill-office').fiber?.effectiveConfig).toStrictEqual({ pythonEnvironment: 'user' })
@@ -201,7 +201,7 @@ it('mounts packaged Office skills with the user Python in a Desktop profile laun
 
 it('treats an empty primary runtime variable as unset in the Desktop profile', async () => {
   const { ctx } = await boot('desktop', () => '')
-  await ctx.loader.resolve('skill-office').fiber!.await()
+  await ctx.loader.resolve('skill-office').fiber!
   expect(ctx.loader.resolve('workspace-dependencies').disabled).toBe(true)
   expect(ctx.loader.resolve('skill-office').fiber?.effectiveConfig).toStrictEqual({ pythonEnvironment: 'user' })
   expect((await ctx.skills.list()).map(skill => skill.name)).toEqual(names)
@@ -209,8 +209,8 @@ it('treats an empty primary runtime variable as unset in the Desktop profile', a
 
 it('fails only the dependency-query row when the carrier supplies an unusable primary runtime path', async () => {
   const { ctx } = await boot('desktop', () => 'primary-runtime')
-  await expect(ctx.loader.resolve('workspace-dependencies').fiber!.await()).rejects.toThrow('absolute')
-  await ctx.loader.resolve('skill-office').fiber!.await()
+  await expect(ctx.loader.resolve('workspace-dependencies').fiber!).rejects.toThrow('absolute')
+  await ctx.loader.resolve('skill-office').fiber!
   expect((await ctx.skills.list()).map(skill => skill.name)).toEqual(names)
   expect(ctx.tools.getAll().map(tool => tool.name).sort()).toEqual(OFFICE_TOOLS)
 })
